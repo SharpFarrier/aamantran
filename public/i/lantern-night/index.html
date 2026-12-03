@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a1d46">
+<meta property="og:title" content="Riya & Arjun · Lantern Night (sample)">
+<meta property="og:description" content="A sample Aamantran invitation. Light the lantern to open.">
+<style>body{margin:0}</style>
+<title>Lantern Night Invitation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Great+Vibes&family=Jost:wght@300;400;500&display=swap">
+<style>
+/* Layout: one full-height phone column; a live 3D lantern sky behind swipe-up sections. Deliberately single dusk look (the theme is the night sky). */
+:root{
+  --ink:#fff3dc; --soft:#f1d9b8; --gold:#e8c27a; --ember:#ff9a3c; --deep:#120c24; --glass:rgba(24,14,38,.42);
+  --f-ui:"Jost",system-ui,sans-serif; --f-body:"Cormorant Garamond",Georgia,serif; --f-script:"Great Vibes",cursive; --f-caps:"Cinzel",Georgia,serif;
+  color-scheme:dark;
+}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:#0c0818;color:var(--ink);font-family:var(--f-ui);overflow:hidden}
+.app{position:relative;height:100%;max-width:440px;margin:0 auto;overflow:hidden;background:linear-gradient(180deg,#1a1d46 0%,#43285e 42%,#a4485c 76%,#f29a5a 100%);touch-action:none;user-select:none;-webkit-user-select:none}
+.night{position:absolute;inset:0;background:linear-gradient(180deg,#05071a 0%,#120f33 55%,#2a1a44 100%);opacity:0;pointer-events:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sec{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;
+  padding-block:calc(env(safe-area-inset-top,0px) + 56px) calc(env(safe-area-inset-bottom,0px) + 70px);padding-left:max(28px,env(safe-area-inset-left,0px));padding-right:max(28px,env(safe-area-inset-right,0px));box-sizing:border-box;will-change:transform}
+.cap{font-family:var(--f-ui);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.script{font-family:var(--f-script);font-size:4rem;line-height:1;color:var(--ink);text-shadow:0 0 24px rgba(255,170,80,.45)}
+.serif{font-family:var(--f-body);font-size:1.25rem;line-height:1.45;color:var(--soft)}
+.big{font-family:var(--f-body);font-weight:600;line-height:1;color:var(--ink)}
+.rule{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.glass{width:100%;background:var(--glass);border:1px solid rgba(232,194,122,.35);border-radius:18px;padding:18px;box-sizing:border-box;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;background:linear-gradient(180deg,#f4cf86,#d9a24f);color:#2a1606;font-weight:500;font-size:.92rem;box-shadow:0 8px 24px -8px rgba(255,160,60,.7)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,.step button:focus-visible{outline:2px solid #fff3dc;outline-offset:3px}
+a.btn{text-decoration:none}
+.ghost{background:transparent;color:var(--gold);border:1px solid rgba(232,194,122,.6);box-shadow:none}
+.cd{display:flex;gap:14px;font-variant-numeric:tabular-nums}
+.cd div{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:58px}
+.num{display:inline-block}
+.ev{display:grid;gap:10px;width:100%;text-align:left}
+.ev .glass{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center;padding:12px 16px}
+.ev .ic{grid-row:span 2;width:12px;height:12px;border-radius:50%;box-shadow:0 0 12px 2px rgba(255,200,120,.35)}
+.ev b{font-family:var(--f-body);font-size:1.35rem;font-weight:600;color:var(--ink)}
+.ev span{font-size:.78rem;color:var(--soft)}
+/* opening */
+.tapme{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 7%);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+.ring{width:84px;height:84px;border-radius:50%;border:1px solid rgba(255,214,140,.7);animation:ring 2s ease-out infinite}
+@keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.5);opacity:0}}
+/* form */
+form{width:100%;display:flex;flex-direction:column;gap:12px;text-align:left}
+label.l{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+input[type=text]{width:100%;box-sizing:border-box;font:500 1.1rem var(--f-body);color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(232,194,122,.4);border-radius:12px;padding:11px 14px}
+input::placeholder{color:rgba(255,243,220,.5)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{all:unset;box-sizing:border-box;cursor:pointer;padding:9px 14px;border-radius:999px;border:1px solid rgba(232,194,122,.55);color:var(--soft);font-size:.86rem}
+.chip[aria-pressed="true"]{background:var(--gold);color:#2a1606;border-color:var(--gold)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.step{display:flex;align-items:center;gap:14px}
+.step button{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;border:1px solid rgba(232,194,122,.6);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--gold)}
+.step output{font-family:var(--f-body);font-size:1.8rem;font-weight:600;min-width:1.2em;text-align:center}
+.err{color:#ffb4a2;font-size:.8rem;min-height:1em}
+.wish{position:absolute;left:0;top:0;transform:translate(-50%,-100%);font-family:var(--f-script);font-size:1.5rem;color:#fff3dc;text-shadow:0 0 12px rgba(255,150,60,.9);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .6s}
+/* chrome */
+.dots{position:absolute;right:max(12px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:7px;z-index:5}
+.dots i{width:5px;height:5px;border-radius:3px;background:rgba(255,243,220,.35);transition:height .25s,background .25s}
+.dots i.on{height:16px;background:var(--gold)}
+.hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);text-align:center;font-size:.62rem;letter-spacing:.26em;color:var(--gold);animation:bob 1.6s ease-in-out infinite;pointer-events:none;transition:opacity .4s;z-index:5}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.sample{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:0;right:0;text-align:center;font-size:.56rem;letter-spacing:.3em;color:rgba(255,243,220,.55);pointer-events:none;z-index:5}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.sec.live .script{background:linear-gradient(100deg,#fff3dc 42%,#ffc76b 50%,#fff3dc 58%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 2s .3s both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sec.live .rule{animation:draw 1s .3s both}
+@keyframes tick{from{transform:translateY(-35%);opacity:.2}to{transform:none;opacity:1}}
+.num.tick{animation:tick .35s ease-out}
+@media (prefers-reduced-motion:reduce){.ring,.hint,.sec.live *,.num.tick{animation:none!important}}
+</style>
+</head>
+<body>
+
+<div class="app" id="app">
+  <div class="night" id="night"></div>
+  <canvas id="c" aria-hidden="true"></canvas>
+  <div class="sample">SAMPLE INVITATION · AAMANTRAN</div>
+
+  <section class="sec" data-name="Opening" aria-label="Opening">
+    <div class="cap">You are invited</div>
+    <div class="serif" style="max-width:16em"><em>Light the lantern to open your invitation</em></div>
+    <div style="height:46vh"></div>
+  </section>
+
+  <section class="sec" data-name="Couple" aria-label="Couple names">
+    <div class="cap">Together with their families</div>
+    <div class="script">Riya</div>
+    <div class="cap" style="letter-spacing:.5em">&amp;</div>
+    <div class="script">Arjun</div>
+    <div class="rule"></div>
+    <div class="serif">request the pleasure of your company<br>as they begin their forever</div>
+  </section>
+
+  <section class="sec" data-name="Date" aria-label="Save the date">
+    <div class="cap">Save the date</div>
+    <div class="big" style="font-size:7.5rem;text-shadow:0 0 30px rgba(255,160,70,.5)">14</div>
+    <div class="big" style="font-size:2rem">February 2027</div>
+    <div class="rule"></div>
+    <div class="serif">Saturday · Udaipur</div>
+  </section>
+
+  <section class="sec" data-name="Countdown" aria-label="Countdown">
+    <div class="cap">The lanterns rise in</div>
+    <div class="cd">
+      <div><span class="big num" id="cd-d" style="font-size:2.8rem">00</span><span class="cap">Days</span></div>
+      <div><span class="big num" id="cd-h" style="font-size:2.8rem">00</span><span class="cap">Hrs</span></div>
+      <div><span class="big num" id="cd-m" style="font-size:2.8rem">00</span><span class="cap">Min</span></div>
+      <div><span class="big num" id="cd-s" style="font-size:2.8rem">00</span><span class="cap">Sec</span></div>
+    </div>
+    <div class="serif"><em>until the pheras</em></div>
+    <a class="btn ghost" id="cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Riya%20%26%20Arjun%20%E2%80%94%20Wedding&amp;dates=20270214T133000Z/20270214T183000Z&amp;location=Udaipur" target="_blank" rel="noopener noreferrer">Add to calendar</a>
+  </section>
+
+  <section class="sec" data-name="Events" aria-label="Wedding events">
+    <div class="cap">The celebrations</div>
+    <div class="ev">
+      <div class="glass"><div class="ic" style="background:#f5c542"></div><b>Haldi</b><span>Thu 12 Feb · 11 am · Poolside lawn · Wear yellow</span></div>
+      <div class="glass"><div class="ic" style="background:#5f9e6e"></div><b>Mehendi</b><span>Thu 12 Feb · 4 pm · Courtyard · Wear green</span></div>
+      <div class="glass"><div class="ic" style="background:#9b6bc4"></div><b>Sangeet</b><span>Fri 13 Feb · 8 pm · Durbar hall · Shimmer welcome</span></div>
+      <div class="glass"><div class="ic" style="background:#d9364f"></div><b>Wedding &amp; lantern night</b><span>Sat 14 Feb · 7 pm · Lake terrace</span></div>
+    </div>
+  </section>
+
+  <section class="sec" data-name="Venue" aria-label="Venue">
+    <div class="cap">Where the lanterns rise</div>
+    <div class="big" style="font-size:2.3rem">Pichola Lakeside Haveli</div>
+    <div class="serif">Lake Pichola, Udaipur, Rajasthan</div>
+    <div class="glass serif" style="font-size:1.05rem;text-align:left">
+      Fly into Udaipur (UDR), 35 minutes away<br>Boats to the terrace every 15 minutes from 6 pm<br>Valet parking at the main gate
+    </div>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Lake+Pichola+Udaipur" target="_blank" rel="noopener noreferrer">Directions</a>
+  </section>
+
+  <section class="sec" data-name="RSVP" aria-label="RSVP">
+    <div class="cap">Kindly reply by 20 January</div>
+    <div class="script" style="font-size:2.8rem" id="ask">Will you join us?</div>
+    <form id="form" class="glass" novalidate>
+      <div><label class="l" for="nm">Your name</label><input type="text" id="nm" autocomplete="name" placeholder="e.g. Meera Shah"></div>
+      <div class="chips" role="group" aria-label="Attending">
+        <button type="button" class="chip" data-att="yes" aria-pressed="true">Joyfully accept</button>
+        <button type="button" class="chip" data-att="no" aria-pressed="false">Regretfully decline</button>
+      </div>
+      <div class="row" id="guestsRow"><span class="l" id="gl">Guests</span><div class="step" aria-labelledby="gl"><button type="button" id="minus" aria-label="Fewer guests">−</button><output id="guests">2</output><button type="button" id="plus" aria-label="More guests">+</button></div></div>
+      <div class="chips" id="fns" role="group" aria-label="Functions">
+        <button type="button" class="chip" aria-pressed="true">Haldi</button><button type="button" class="chip" aria-pressed="true">Mehendi</button>
+        <button type="button" class="chip" aria-pressed="true">Sangeet</button><button type="button" class="chip" aria-pressed="true">Wedding</button>
+      </div>
+      <div><label class="l" for="wish">A wish for their lantern</label><input type="text" id="wish" maxlength="40" placeholder="e.g. A lifetime of laughter"></div>
+      <div class="err" id="err" aria-live="polite"></div>
+      <button type="submit" class="btn" style="width:100%">Send RSVP &amp; release my lantern</button>
+    </form>
+    <div id="done" hidden style="display:flex;flex-direction:column;align-items:center;gap:14px">
+      <div class="script" style="font-size:3rem" id="thanks">Thank you</div>
+      <div class="serif" id="doneMsg">Your lantern is rising with your wish.</div>
+      <div class="cap" style="opacity:.7">Sample only · nothing was sent</div>
+    </div>
+  </section>
+
+  <section class="sec" data-name="Blessings" aria-label="Blessings">
+    <div class="cap">With the blessings of</div>
+    <div class="serif" style="font-size:1.35rem">Smt. Asha &amp; Shri Vikram Kapoor<br>Smt. Neeta &amp; Shri Rajiv Mehta</div>
+    <div class="rule"></div>
+    <div class="cap">Questions? Message us</div>
+    <div class="glass" style="display:grid;gap:8px;font-size:.9rem;color:var(--soft)">
+      <div>Rohan, bride's brother · +91 98XXX XXX12</div><div>Neha, groom's sister · +91 97XXX XXX34</div>
+    </div>
+    <div class="script" style="font-size:2.4rem;margin-top:10px">See you under the lanterns</div>
+  </section>
+
+  <div class="wish" id="wishTag"></div>
+  <div class="dots" id="dots"></div>
+  <div class="tapme" id="tapme"><div class="ring"></div><div class="cap">Tap the lantern</div></div>
+  <div class="hint" id="hint" style="opacity:0">SWIPE UP ↑</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script>
+(function(){
+  const app=document.getElementById('app'), cv=document.getElementById('c'), night=document.getElementById('night');
+  const secs=[...app.querySelectorAll('.sec')], N=secs.length;
+  const dots=document.getElementById('dots'), hint=document.getElementById('hint'), tapme=document.getElementById('tapme'), wishTag=document.getElementById('wishTag');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  let i=0, p=0, anim=null, lit=false, Wd=1, Ht=1;
+  secs.forEach(()=>dots.appendChild(document.createElement('i')));
+  secs.forEach(s=>s._kids=[...s.children]);
+
+  // ---------- 3D lantern sky ----------
+  let renderer=null, scene, cam, lanterns=[], hero=null, mine=null, matL, geoL, gm;
+  try{
+    renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+    renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.outputEncoding=THREE.sRGBEncoding;
+    scene=new THREE.Scene(); cam=new THREE.PerspectiveCamera(50,1,.1,100); cam.position.set(0,0,10);
+    const gc=document.createElement('canvas'); gc.width=gc.height=64; const gx=gc.getContext('2d'); const gg=gx.createRadialGradient(32,32,0,32,32,32);
+    gg.addColorStop(0,'rgba(255,255,255,1)'); gg.addColorStop(.25,'rgba(255,255,255,.55)'); gg.addColorStop(1,'rgba(255,255,255,0)'); gx.fillStyle=gg; gx.fillRect(0,0,64,64);
+    const glow=new THREE.CanvasTexture(gc);
+    const tc=document.createElement('canvas'); tc.width=64; tc.height=128; const t=tc.getContext('2d'); const lg=t.createLinearGradient(0,128,0,0);
+    lg.addColorStop(0,'#fff1b8'); lg.addColorStop(.45,'#ffb347'); lg.addColorStop(1,'#c2410c'); t.fillStyle=lg; t.fillRect(0,0,64,128);
+    t.strokeStyle='rgba(120,40,0,.25)'; for(let x=4;x<64;x+=12){ t.beginPath(); t.moveTo(x,0); t.lineTo(x,128); t.stroke(); }
+    const ltex=new THREE.CanvasTexture(tc); ltex.encoding=THREE.sRGBEncoding;
+    matL=new THREE.MeshBasicMaterial({map:ltex,side:THREE.DoubleSide});
+    geoL=new THREE.CylinderGeometry(.34,.26,.72,14,1,true);
+    gm=()=>new THREE.SpriteMaterial({map:glow,color:0xff9a3c,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.75});
+  }catch(e){ renderer=null; }
+  function makeLantern(x,y,z,s,unlit){
+    const g=new THREE.Group(), m=new THREE.Mesh(geoL,unlit?new THREE.MeshBasicMaterial({map:matL.map,color:0x2a1410,side:THREE.DoubleSide}):matL), sp=new THREE.Sprite(gm());
+    sp.scale.set(2.3,2.3,1); if(unlit) sp.material.opacity=0; g.add(sp); g.add(m); g.position.set(x,y,z); g.scale.setScalar(s||1);
+    g.userData={v:rnd(.3,.6),ph:rnd(0,6),sw:rnd(.15,.35),m,sp}; scene.add(g); return g; }
+  if(renderer){
+    for(let k=0;k<26;k++) lanterns.push(makeLantern(rnd(-7,7),rnd(-12,10),rnd(-18,-2.5)));
+    hero=makeLantern(0,-.6,4,1.5,true);
+  }
+  function size(){ Wd=app.clientWidth; Ht=app.clientHeight; if(renderer){ renderer.setSize(Wd,Ht,false); cam.aspect=Wd/Ht; cam.updateProjectionMatrix(); } }
+  size(); addEventListener('resize',()=>{ size(); render(); });
+  function project(obj){ const v=obj.getWorldPosition(new THREE.Vector3()).project(cam); return {x:(v.x+1)/2*Wd,y:(1-v.y)/2*Ht}; }
+
+  // ---------- sections ----------
+  function content(sec,pres,shift,sgn){
+    const n=sec._kids.length, st=.13;
+    sec._kids.forEach((el,k)=>{ const l=Math.max(0,Math.min(1,pres*(1+st*(n-1))-st*k)), e=l*l*(3-2*l);
+      el.style.opacity=e; el.style.transform=reduce?'':'translateY('+((1-e)*34*sgn+shift)+'px)'; });
+  }
+  function render(){
+    const dir=p>0?1:(p<0?-1:0), q=Math.abs(p), cur=secs[i], tgt=dir?secs[i+dir]:null;
+    secs.forEach(s=>{ s.hidden=!(s===cur||s===tgt); });
+    cur.style.transform='translateY('+(-p*Ht)+'px)';
+    if(tgt) tgt.style.transform='translateY('+((dir-p)*Ht)+'px)';
+    content(cur,1,0,1); if(tgt) content(tgt,q,0,dir);
+    night.style.opacity=Math.min(1,Math.max(0,(i+p-1)/(N-2)));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+    dots.style.opacity=lit?1:0;
+    hint.style.opacity=(lit&&i<N-1&&p===0&&i<2)?1:0;
+  }
+  function arrive(){ secs.forEach(s=>s.classList.remove('live')); void app.offsetWidth; secs[i].classList.add('live'); try{navigator.vibrate&&navigator.vibrate(8);}catch(e){} }
+  function animateTo(target){
+    cancelAnimationFrame(anim); const from=p, dur=reduce?1:520, t0=performance.now();
+    const step=now=>{ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3); p=from+(target-from)*e; render();
+      if(k<1) anim=requestAnimationFrame(step); else if(target!==0){ i+=target; p=0; render(); arrive(); } };
+    anim=requestAnimationFrame(step);
+  }
+  const go=d=>{ if(!lit) return; if((d>0&&i<N-1)||(d<0&&i>0)) animateTo(d); };
+
+  // ---------- opening: light the lantern ----------
+  let litAt=-1;
+  function light(){ if(lit) return; lit=true; litAt=performance.now(); tapme.style.transition='opacity .5s'; tapme.style.opacity=0;
+    if(hero){ hero.userData.m.material=matL; }
+    setTimeout(()=>animateTo(1), reduce?200:1500); }
+
+  // ---------- pointer ----------
+  let down=null, wheelLock=false;
+  const interactive=el=>el.closest('input,button,a,label,output,form');
+  app.addEventListener('pointerdown',e=>{ if(interactive(e.target)) return; cancelAnimationFrame(anim);
+    down={x:e.clientX,y:e.clientY,t:performance.now(),p0:p,lock:null,moved:false}; });
+  app.addEventListener('pointermove',e=>{ if(!down||!lit) return; const dx=e.clientX-down.x, dy=e.clientY-down.y;
+    if(down.lock===null&&(Math.abs(dx)>6||Math.abs(dy)>6)){ down.lock=Math.abs(dy)>=Math.abs(dx)?'y':'x'; if(down.lock==='y') app.setPointerCapture(e.pointerId); }
+    if(down.lock!=='y') return; down.moved=true;
+    let np=down.p0-dy/Ht; if(np>0&&i===N-1) np=Math.min(np*.25,.12); if(np<0&&i===0) np=0; if(np<0&&i===1) np=Math.max(np*.25,-.12);
+    p=Math.max(-1,Math.min(1,np)); render(); });
+  app.addEventListener('pointerup',e=>{ if(!down) return; const d=down; down=null;
+    if(!d.moved){ if(!lit){ light(); return; } const y=e.clientY-app.getBoundingClientRect().top; if(y>Ht*.72) go(1); else animateTo(0); return; }
+    const v=-(e.clientY-d.y)/Math.max(1,performance.now()-d.t); let target=0;
+    if(p>.25||v>.45) target=1; if(p<-.25||v<-.45) target=-1;
+    if((target>0&&i===N-1)||(target<0&&i<=1)) target=0; animateTo(target); });
+  app.addEventListener('pointercancel',()=>{ if(down){ down=null; animateTo(0); } });
+  app.addEventListener('wheel',e=>{ if(Math.abs(e.deltaY)<30||wheelLock) return; wheelLock=true; if(!lit) light(); else go(e.deltaY>0?1:(i>1?-1:0)); setTimeout(()=>wheelLock=false,700); },{passive:true});
+  addEventListener('keydown',e=>{ if(e.target.closest&&e.target.closest('input')) return;
+    if(e.key==='ArrowDown'||e.key==='PageDown'||e.key===' '){ if(!lit) light(); else go(1); e.preventDefault(); }
+    if(e.key==='ArrowUp'||e.key==='PageUp'){ if(i>1) go(-1); e.preventDefault(); } });
+
+  // ---------- countdown ----------
+  const T=new Date('2027-02-14T19:00:00+05:30').getTime(); const cd={d:'cd-d',h:'cd-h',m:'cd-m',s:'cd-s'}; for(const k in cd) cd[k]=document.getElementById(cd[k]);
+  function tick(){ const t=Math.max(0,Math.floor((T-Date.now())/1000)); const v={d:Math.floor(t/86400),h:Math.floor(t%86400/3600),m:Math.floor(t%3600/60),s:t%60};
+    for(const k in v){ const s=String(v[k]).padStart(2,'0'); if(cd[k].textContent!==s){ cd[k].textContent=s; cd[k].classList.remove('tick'); void cd[k].offsetWidth; cd[k].classList.add('tick'); } } }
+  tick(); setInterval(tick,1000);
+
+  // ---------- RSVP ----------
+  let att='yes', guests=2;
+  document.querySelectorAll('[data-att]').forEach(b=>b.onclick=()=>{ att=b.dataset.att; document.querySelectorAll('[data-att]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
+    document.getElementById('guestsRow').hidden=att!=='yes'; document.getElementById('fns').hidden=att!=='yes'; });
+  const go2=document.getElementById('guests');
+  document.getElementById('minus').onclick=()=>{ guests=Math.max(1,guests-1); go2.textContent=guests; };
+  document.getElementById('plus').onclick=()=>{ guests=Math.min(10,guests+1); go2.textContent=guests; };
+  document.querySelectorAll('#fns .chip').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true')));
+  document.getElementById('form').addEventListener('submit',e=>{ e.preventDefault();
+    const name=document.getElementById('nm').value.trim(), wish=document.getElementById('wish').value.trim(), err=document.getElementById('err');
+    if(!name){ err.textContent='Please add your name so the family knows who replied.'; document.getElementById('nm').focus(); return; }
+    err.textContent=''; const sb=(e.submitter||document.querySelector('#form [type=submit]')).getBoundingClientRect(); document.getElementById('form').hidden=true; document.getElementById('ask').hidden=true; const done=document.getElementById('done'); done.hidden=false;
+    document.getElementById('thanks').textContent=att==='yes'?'Thank you, '+name.split(' ')[0]:'You will be missed';
+    document.getElementById('doneMsg').textContent=att==='yes'?'We will save '+(guests>1?guests+' seats':'a seat')+' for you. Your lantern is rising with your wish.':'Your lantern carries your blessings to Riya and Arjun.';
+    if(renderer){ const b=sb, r=app.getBoundingClientRect();
+      const nx=((b.left-r.left+b.width/2)/Wd)*2-1, ny=-((b.top-r.top)/Ht)*2+1; const v=new THREE.Vector3(nx,ny,.5).unproject(cam), dd=v.sub(cam.position).normalize();
+      const tt=(1.5-cam.position.z)/dd.z, pos=cam.position.clone().add(dd.multiplyScalar(tt));
+      mine=makeLantern(pos.x+1.1,pos.y,1.5,.75); mine.userData.v=1.1; mine.userData.wish=wish||'Blessings to Riya & Arjun'; wishTag.textContent=mine.userData.wish; wishTag.style.opacity=1; }
+  });
+
+  // ---------- loop ----------
+  let last=performance.now();
+  function loop(now){ requestAnimationFrame(loop); const dt=Math.min(.05,(now-last)/1000)*(reduce?.4:1); last=now; const tm=now/1000;
+    if(!renderer) return;
+    const camY=-(i+p)*2.4; cam.position.y=camY; cam.lookAt(0,camY,0);
+    lanterns.forEach(g=>{ const u=g.userData; g.position.y+=u.v*dt; g.position.x+=Math.sin(tm*.6+u.ph)*u.sw*dt; g.rotation.z=Math.sin(tm*.8+u.ph)*.08; g.rotation.y+=dt*.3;
+      u.sp.material.opacity=.62+.14*Math.sin(tm*6+u.ph); if(g.position.y>camY+11){ g.position.y=camY-11; g.position.x=rnd(-6,6); } if(g.position.y<camY-12) g.position.y=camY+10; });
+    if(hero){ const u=hero.userData;
+      if(!lit){ hero.position.y=-.6+camY+Math.sin(tm*1.4)*.08; hero.rotation.y+=dt*.25; }
+      else{ const k=Math.min(1,(now-litAt)/900); u.sp.material.opacity=.95*k; hero.position.y+=dt*(.2+k*1.2); hero.rotation.y+=dt*.3; hero.position.x+=Math.sin(tm*.7)*dt*.2;
+        if(hero.position.y>camY+14){ scene.remove(hero); hero=null; } } }
+    if(mine){ const u=mine.userData; mine.position.y+=u.v*dt; mine.position.x+=Math.sin(tm*.6)*.2*dt; mine.rotation.y+=dt*.3; u.sp.material.opacity=.95;
+      const s=project(mine); wishTag.style.transform='translate('+s.x+'px,'+(s.y-34)+'px) translate(-50%,-100%)';
+      if(mine.position.y>camY+4.2){ wishTag.style.opacity=0; } if(mine.position.y>camY+14){ scene.remove(mine); mine=null; } }
+    renderer.render(scene,cam);
+  }
+  render(); requestAnimationFrame(loop);
+  if(!renderer){ tapme.querySelector('.cap').textContent='Tap to open'; }
+})();
+</script>
+</body>
+</html>
