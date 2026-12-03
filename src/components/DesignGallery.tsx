@@ -1,13 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Play, X, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { Play, X, ArrowRight, Sparkles } from "lucide-react";
 import { DESIGNS, waLink, type Design } from "@/lib/site";
 
 /**
- * The design collection. Each card shows a cover; tapping it plays the preview video
- * in a phone-shaped viewer. Videos are silent, have no download button and no
- * right-click menu — the working templates themselves never leave the private links.
+ * The design collection. Each card shows a cover with two actions: "Try it live" opens the
+ * protected, watermarked demo at /demo/<slug>; "Video" plays the silent preview in a
+ * phone-shaped viewer (no download button, no right-click menu).
  */
 export default function DesignGallery() {
   const [open, setOpen] = useState<Design | null>(null);
@@ -16,18 +17,22 @@ export default function DesignGallery() {
     <>
       <div className="design-grid">
         {DESIGNS.map((d) => (
-          <button key={d.slug} type="button" className="design-card" onClick={() => setOpen(d)} aria-label={`Watch the ${d.name} preview`}>
-            <div className="design-cover">
+          <div key={d.slug} className="design-card">
+            <button type="button" className="design-cover" onClick={() => setOpen(d)} aria-label={`Watch the ${d.name} preview`}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`/designs/${d.slug}.webp`} alt={`${d.name} invitation design`} loading="lazy" draggable={false} />
               <span className="design-play"><Play size={18} fill="currentColor" /></span>
-              {d.plan === "Signature" && <span className="design-badge">Signature</span>}
-            </div>
+              {d.tag && <span className="design-badge">{d.tag}</span>}
+            </button>
             <div className="design-meta">
               <div className="design-name">{d.name}</div>
               <div className="design-note">{d.note}</div>
+              <div className="design-actions">
+                <Link className="design-try" href={`/demo/${d.slug}`}><Sparkles size={13} /> Try it live</Link>
+                <button type="button" className="design-vid" onClick={() => setOpen(d)}><Play size={12} fill="currentColor" /> Video</button>
+              </div>
             </div>
-          </button>
+          </div>
         ))}
       </div>
 
@@ -35,11 +40,11 @@ export default function DesignGallery() {
 
       <style>{`
         .design-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-        .design-card{all:unset;cursor:pointer;display:block;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+        .design-card{display:block;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
           background:var(--cream);box-shadow:0 18px 40px -28px rgba(110,28,43,.3);transition:transform .25s ease,box-shadow .25s ease}
         .design-card:hover{transform:translateY(-4px);box-shadow:0 26px 50px -28px rgba(110,28,43,.45)}
         .design-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-        .design-cover{position:relative;aspect-ratio:9/16;background:var(--paper-2);overflow:hidden}
+        .design-cover{all:unset;cursor:pointer;display:block;width:100%;position:relative;aspect-ratio:9/16;background:var(--paper-2);overflow:hidden}
         .design-cover img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
         .design-play{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:44px;height:44px;border-radius:50%;
           display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.92);color:var(--maroon);
@@ -49,8 +54,17 @@ export default function DesignGallery() {
         .design-meta{padding:14px 16px 18px}
         .design-name{font-family:var(--font-display);font-size:1.25rem;color:var(--maroon)}
         .design-note{font-family:var(--font-ui);font-size:.8rem;color:var(--muted);margin-top:4px}
+        .design-actions{display:flex;gap:8px;margin-top:12px}
+        .design-try,.design-vid{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font-ui);font-size:.8rem;
+          padding:9px 0;border-radius:999px;cursor:pointer;white-space:nowrap}
+        .design-try{background:var(--maroon);color:#fff}
+        .design-try:hover{background:var(--maroon-2)}
+        .design-vid{all:unset;flex:1;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--font-ui);font-size:.8rem;
+          padding:8px 0;border-radius:999px;cursor:pointer;border:1px solid var(--line);color:var(--ink);background:#fff}
+        .design-vid:focus-visible,.design-try:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
         @media (max-width:1000px){.design-grid{grid-template-columns:repeat(3,1fr)}}
-        @media (max-width:720px){.design-grid{grid-template-columns:repeat(2,1fr);gap:14px}.design-name{font-size:1.05rem}.design-note{font-size:.72rem}}
+        @media (max-width:720px){.design-grid{grid-template-columns:repeat(2,1fr);gap:14px}.design-name{font-size:1.05rem}.design-note{font-size:.72rem}
+          .design-meta{padding:12px 10px 14px}.design-actions{gap:6px}.design-try,.design-vid{font-size:.72rem;gap:4px}}
       `}</style>
     </>
   );
@@ -86,7 +100,7 @@ function Viewer({ design, onClose }: { design: Design; onClose: () => void }) {
           />
         </div>
         <div className="viewer-side">
-          <div className="eyebrow">{design.plan} design</div>
+          <div className="eyebrow">Available on every plan</div>
           <div className="viewer-name">{design.name}</div>
           <p className="viewer-note">{design.note}</p>
           <a
@@ -98,6 +112,9 @@ function Viewer({ design, onClose }: { design: Design; onClose: () => void }) {
           >
             Enquire about this design <ArrowRight size={16} />
           </a>
+          <Link className="btn" style={{ marginTop: 10, background: "transparent", color: "#fff", border: "1px solid rgba(255,255,255,.4)" }} href={`/demo/${design.slug}`}>
+            Try it live <Sparkles size={15} />
+          </Link>
         </div>
       </div>
 

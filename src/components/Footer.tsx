@@ -11,6 +11,7 @@ const legal = [
 const explore = [
   { label: "Designs", href: "/#designs" },
   { label: "Pricing", href: "/pricing" },
+  { label: "Wedding brief", href: "/brief" },
   { label: "How it works", href: "/#how" },
   { label: "FAQ", href: "/faq" },
 ];

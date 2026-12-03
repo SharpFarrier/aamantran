@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/site";
+import { SITE, DESIGNS } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const routes = ["", "/pricing", "/faq", "/contact", "/privacy", "/terms", "/refund"];
+  const routes = ["", "/pricing", "/brief", "/faq", "/contact", "/privacy", "/terms", "/refund", ...DESIGNS.map((d) => `/demo/${d.slug}`)];
   const now = new Date();
   return routes.map((path) => ({
     url: `${SITE.url}${path}`,

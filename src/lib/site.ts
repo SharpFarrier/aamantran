@@ -44,21 +44,23 @@ export const NAV: { label: string; href: string }[] = [
 ];
 
 // ---- Designs (preview video + cover live in /public/designs/<slug>.mp4 / .webp) ----
-export type Design = { slug: string; name: string; note: string; plan: "Classic" | "Signature" };
+export type Design = { slug: string; name: string; note: string; tag?: string };
 
 export const DESIGNS: Design[] = [
-  { slug: "emerald-gold", name: "Emerald & Gold", note: "Deep emerald, antique gold & a hint of wine", plan: "Classic" },
-  { slug: "lotus-courtyard", name: "Lotus Courtyard", note: "Painted pavilion, peacock & lotus · blush & gold", plan: "Signature" },
-  { slug: "kerala-kasavu", name: "Kerala Kasavu", note: "Cream & gold kasavu bands", plan: "Classic" },
-  { slug: "royal-rajasthani", name: "Royal Rajasthani", note: "Maroon & gold · arched frame", plan: "Classic" },
-  { slug: "modern-minimal", name: "Modern Minimal", note: "Ivory & charcoal · clean type", plan: "Classic" },
-  { slug: "temple-brass", name: "Temple", note: "Teak & brass · jasmine strand", plan: "Classic" },
-  { slug: "coastal", name: "Coastal", note: "Sand & sea blue · soft waves", plan: "Classic" },
-  { slug: "boho-blossom", name: "Boho Blossom", note: "Terracotta & sage · hand-painted florals", plan: "Signature" },
+  { slug: "emerald-gold", name: "Emerald & Gold", note: "Deep emerald, antique gold & a hint of wine" },
+  { slug: "lotus-courtyard", name: "Lotus Courtyard", note: "Painted pavilion, peacock & lotus · blush & gold", tag: "Painted artwork" },
+  { slug: "kerala-kasavu", name: "Kerala Kasavu", note: "Cream & gold kasavu bands" },
+  { slug: "royal-rajasthani", name: "Royal Rajasthani", note: "Maroon & gold · arched frame" },
+  { slug: "modern-minimal", name: "Modern Minimal", note: "Ivory & charcoal · clean type" },
+  { slug: "temple-brass", name: "Temple", note: "Teak & brass · jasmine strand" },
+  { slug: "coastal", name: "Coastal", note: "Sand & sea blue · soft waves" },
+  { slug: "boho-blossom", name: "Boho Blossom", note: "Terracotta & sage · hand-painted florals", tag: "Painted artwork" },
 ];
 
-// ---- Pricing: RSVP website plans ----
+// ---- Pricing: plans (each includes everything in the one before it) ----
+export type PlanId = "classic" | "signature" | "bespoke";
 export type Tier = {
+  id: PlanId;
   name: string;
   price: string;
   note: string;
@@ -68,43 +70,71 @@ export type Tier = {
 
 export const TIERS: Tier[] = [
   {
+    id: "classic",
     name: "Classic",
     price: "₹6,999",
-    note: "A clean, elegant animated invitation website",
+    note: "RSVP website + animated invitation",
     features: [
-      "Any Classic design from the collection",
-      "Personalised names, dates, venues & events",
+      "Any design from the collection",
+      "RSVP website personalised with your names, events & venues",
+      "Animated invitation to broadcast to all your guests",
       "Tap-to-open reveal & scratch-card save-the-date",
       "Event timeline & venue maps",
-      "Live RSVP — to a private sheet or your WhatsApp",
-      "Private link to share with your guests",
+      "Guests' RSVPs arrive on your WhatsApp",
     ],
   },
   {
+    id: "signature",
     name: "Signature",
     price: "₹9,999",
-    note: "Premium painterly artwork",
+    note: "Every RSVP in one place",
     highlight: true,
     features: [
-      "Signature designs with painted artwork (e.g. Lotus Courtyard)",
-      "Full event timeline & venue maps",
-      "RSVP with guest names & headcount tracking",
-      "Custom colour & font tweaks",
       "Everything in Classic",
+      "All RSVPs collected in your own Google Sheet",
+      "Headcount for every event, ready for your caterer",
+      "Live countdown to the wedding",
+      "Add-to-calendar for your guests",
     ],
   },
   {
+    id: "bespoke",
     name: "Bespoke",
-    price: "₹15,000+",
-    note: "Designed entirely from scratch, just for you",
+    price: "₹15,999",
+    note: "The complete experience",
     features: [
-      "Fully custom artwork & layout",
-      "Unlimited sections",
-      "Unlimited revisions",
-      "Priority WhatsApp support",
       "Everything in Signature",
+      "Custom monogram / couple logo",
+      "Pull-to-release reveal — our premium animation",
+      "Guest photo gallery — guests upload, you see every photo in one place",
+      "Priority WhatsApp support",
     ],
   },
+];
+
+// ---- Plan comparison table ----
+export const PLAN_MATRIX: { label: string; values: [string, string, string] }[] = [
+  { label: "RSVP website (any design)", values: ["✓", "✓", "✓"] },
+  { label: "Animated invitation", values: ["✓", "✓", "✓"] },
+  { label: "Tap-to-open & scratch-card save-the-date", values: ["✓", "✓", "✓"] },
+  { label: "Event timeline & venue maps", values: ["✓", "✓", "✓"] },
+  { label: "Where RSVPs go", values: ["Your WhatsApp", "Google Sheet", "Google Sheet"] },
+  { label: "Headcount per event", values: ["—", "✓", "✓"] },
+  { label: "Countdown & add-to-calendar", values: ["—", "✓", "✓"] },
+  { label: "Custom monogram / couple logo", values: ["Add-on ₹999", "Add-on ₹999", "✓"] },
+  { label: "Pull-to-release reveal", values: ["—", "—", "✓"] },
+  { label: "Guest photo gallery", values: ["—", "—", "✓"] },
+  { label: "Priority support", values: ["—", "—", "✓"] },
+];
+
+// ---- What happens after you enquire ----
+export const PROCESS: { head: string; body: string }[] = [
+  { head: "Say hello on WhatsApp", body: "Tell us your date and the plan or design you like. Ask us anything." },
+  { head: "Share your details", body: "Fill our 2-minute wedding brief — names, events, venues, colours." },
+  { head: "Pay a 30% advance", body: "By UPI or bank transfer. This books your slot and we start designing." },
+  { head: "Review your first draft", body: "You get a private link to your RSVP website and the invitation to check." },
+  { head: "Request changes", body: "Tell us what to tweak on WhatsApp — we revise until it's right." },
+  { head: "Pay the balance & share", body: "Your final link and invitation are ready to send to your guests." },
 ];
 
 // ---- Pricing: the animated invitation (image / video) ----
@@ -125,39 +155,51 @@ export const ADDONS: { name: string; price: string }[] = [
 // ---- FAQ ----
 export const FAQS: { q: string; a: string }[] = [
   {
-    q: "What's the difference between an Invitation and an RSVP website?",
-    a: "An Invitation is an animated image or video with your event details, made to broadcast to all your guests. An RSVP website is a full interactive invitation your guests open from a link — with your events, venue maps and a form to tell you whether they're coming. Many couples take both.",
+    q: "What's the difference between the Invitation and the RSVP website?",
+    a: "The Invitation is an animated image or video with your event details, made to broadcast to all your guests on WhatsApp. The RSVP website is a full interactive invitation your guests open from a link — with your events, venue maps and a form to tell you whether they're coming. Every plan includes both.",
   },
   {
-    q: "How does it work?",
-    a: "Pick a design you love, send us your details on WhatsApp — names, dates, venues, events and any preferences — and we personalise it for you. You get a private link to share with your guests.",
+    q: "Which plan should I choose?",
+    a: "Classic if you're happy to receive each RSVP as a WhatsApp message. Signature if you want every response collected in one Google Sheet with headcounts per event — the easiest way to plan catering. Bespoke if you also want your own monogram, our premium pull-to-release reveal and a photo gallery where guests upload pictures for you.",
+  },
+  {
+    q: "Can I choose any design on any plan?",
+    a: "Yes. All designs are available on every plan. The plan decides which features and animations are switched on.",
+  },
+  {
+    q: "How do my guests RSVP?",
+    a: "They open your link, tap through the invitation and fill a short form for each event — whether they're coming, how many, and their names. On Classic the RSVP arrives on your WhatsApp; on Signature and Bespoke it's added to your Google Sheet automatically.",
+  },
+  {
+    q: "How does the guest photo gallery work?",
+    a: "On Bespoke, your RSVP website gets an upload section. Guests add their photos from their phones, and you see every photo together in your private gallery — no chasing people for pictures after the wedding.",
+  },
+  {
+    q: "We have more than one function. Is that included?",
+    a: "Your plan covers your main event. Each additional function — haldi, mehndi, sangeet, reception and so on — is ₹1,500, with its own timing, venue, map and RSVP.",
   },
   {
     q: "How long does it take?",
-    a: "Most invitations are ready within a few days of receiving your details, depending on the design. Bespoke designs take a little longer, and same-day rush delivery is available as an add-on.",
+    a: "You'll usually see your first draft within 3 working days of sending your brief and advance. Need it faster? Same-day rush delivery is ₹1,500.",
   },
   {
-    q: "What do you need from me?",
-    a: "The couple's names, the date(s), the venue(s), your event schedule (haldi, sangeet, pheras, reception and so on), and optionally a colour preference or monogram. You send it all on WhatsApp — no forms to fill.",
+    q: "How many changes can I make?",
+    a: "We revise until your details and design choices are right. Larger changes after you've approved the final version — for example a new date or venue — are ₹500 per revision.",
   },
   {
-    q: "Where do RSVP responses go?",
-    a: "Your choice. Responses can be collected in a private spreadsheet that we share with you, or each guest can send their RSVP straight to your WhatsApp with one tap. Either way you see who's coming and how many, for every event.",
+    q: "How do I pay?",
+    a: "A 30% advance by UPI or bank transfer to begin, and the balance before we deliver your final link and invitation. Payment details are shared on WhatsApp when you confirm.",
   },
   {
     q: "Can I see a design live before ordering?",
-    a: "The previews on this site show each design exactly as your guests will see it. Once you order, you get a private personalised link to review before you share it.",
+    a: "Yes — tap \"Try it live\" on any design to open a working demo, switch between plans and send a test RSVP. After your advance you get a private personalised draft to review before anything is shared.",
+  },
+  {
+    q: "Is my information private?",
+    a: "Yes. Your RSVP website lives on a private link that isn't listed on Google, and guest responses are visible only to you.",
   },
   {
     q: "What device does it work on?",
     a: "Any phone, tablet or computer with a web browser. The link opens instantly — nothing to download or install.",
-  },
-  {
-    q: "Can I make changes after it's ready?",
-    a: "Yes. Message us the changes on WhatsApp. Extra revisions beyond your plan are ₹500 each.",
-  },
-  {
-    q: "How do I pay?",
-    a: "We ask for a 30% advance by UPI or bank transfer to begin work, and the balance before delivery. Payment details are shared on WhatsApp when you confirm your order.",
   },
 ];

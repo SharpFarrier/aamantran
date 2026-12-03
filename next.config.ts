@@ -22,6 +22,11 @@ const nextConfig: NextConfig = {
       { source: "/:path*", headers: security },
       // private couple invitations must never show up in search results
       { source: "/i/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" }] },
+      // the protected demo invitations are only ever shown inside amntrn.in/demo/<slug>
+      { source: "/demo-src/:path*", headers: [
+        { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive" },
+        { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
+      ] },
     ];
   },
 };

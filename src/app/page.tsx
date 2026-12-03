@@ -40,8 +40,8 @@ export default function Home() {
             <div className="eyebrow" style={{ marginBottom: 10 }}>The Collection</div>
             <h2 style={{ fontSize: "clamp(1.8rem, 5vw, 2.6rem)", color: "var(--ink)" }}>Designs for every celebration</h2>
             <p style={{ maxWidth: 520, margin: "12px auto 0", color: "var(--ink-soft)" }}>
-              Tap any design to watch it open, exactly as your guests will see it. Every design is personalised with
-              your names, events and venues.
+              Tap &ldquo;Try it live&rdquo; to open any design exactly as your guests will — scratch the date, send a test
+              RSVP. Every design is personalised with your names, events and venues.
             </p>
           </div>
 
@@ -92,9 +92,12 @@ export default function Home() {
             <div className="eyebrow" style={{ marginBottom: 10 }}>Simple pricing</div>
             <h2 style={{ fontSize: "clamp(1.6rem, 4.5vw, 2.3rem)", color: "var(--ink)" }}>Plans for every kind of celebration</h2>
             <p style={{ maxWidth: 480, margin: "12px auto 22px", color: "var(--ink-soft)" }}>
-              Animated invitations from {INVITATION.price}. RSVP websites from {TIERS[0].price}.
+              Every plan includes your RSVP website and an animated invitation — from {TIERS[0].price}. Just the invitation? {INVITATION.price}.
             </p>
-            <Link className="btn btn-primary" href="/pricing">See pricing <ArrowRight size={16} /></Link>
+            <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
+              <Link className="btn btn-primary" href="/pricing">Compare plans <ArrowRight size={16} /></Link>
+              <Link className="btn btn-ghost" href="/brief">Fill the wedding brief</Link>
+            </div>
           </div>
         </div>
       </section>
