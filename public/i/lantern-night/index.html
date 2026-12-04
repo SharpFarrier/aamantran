@@ -194,7 +194,8 @@ input::placeholder{color:rgba(255,243,220,.5)}
   secs.forEach(s=>s._kids=[...s.children]);
 
   // ---------- 3D lantern sky ----------
-  let renderer=null, scene, cam, lanterns=[], hero=null, mine=null, matL, geoL, gm;
+  let renderer=null, scene, cam, lanterns=[], hero=null, mine=null, matL=null, matU=null, matHL=null, gm, TL;
+  const COLS=6, ROWS=4, NF=24;
   try{
     renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
     renderer.setPixelRatio(Math.min(devicePixelRatio,2)); renderer.outputEncoding=THREE.sRGBEncoding;
@@ -202,21 +203,28 @@ input::placeholder{color:rgba(255,243,220,.5)}
     const gc=document.createElement('canvas'); gc.width=gc.height=64; const gx=gc.getContext('2d'); const gg=gx.createRadialGradient(32,32,0,32,32,32);
     gg.addColorStop(0,'rgba(255,255,255,1)'); gg.addColorStop(.25,'rgba(255,255,255,.55)'); gg.addColorStop(1,'rgba(255,255,255,0)'); gx.fillStyle=gg; gx.fillRect(0,0,64,64);
     const glow=new THREE.CanvasTexture(gc);
-    const tc=document.createElement('canvas'); tc.width=64; tc.height=128; const t=tc.getContext('2d'); const lg=t.createLinearGradient(0,128,0,0);
-    lg.addColorStop(0,'#fff1b8'); lg.addColorStop(.45,'#ffb347'); lg.addColorStop(1,'#c2410c'); t.fillStyle=lg; t.fillRect(0,0,64,128);
-    t.strokeStyle='rgba(120,40,0,.25)'; for(let x=4;x<64;x+=12){ t.beginPath(); t.moveTo(x,0); t.lineTo(x,128); t.stroke(); }
-    const ltex=new THREE.CanvasTexture(tc); ltex.encoding=THREE.sRGBEncoding;
-    matL=new THREE.MeshBasicMaterial({map:ltex,side:THREE.DoubleSide});
-    geoL=new THREE.CylinderGeometry(.34,.26,.72,14,1,true);
+    // Blender-rendered lantern: 24 frames of a slow turn with a flickering flame, packed 6 x 4 in one image
+    TL=new THREE.TextureLoader();
     gm=()=>new THREE.SpriteMaterial({map:glow,color:0xff9a3c,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true,opacity:.75});
   }catch(e){ renderer=null; }
+  function setFrame(g,f){ const u=g.userData; if(u.fr===f) return; u.fr=f;
+    const c=f%COLS, r=Math.floor(f/COLS), u0=c/COLS, u1=(c+1)/COLS, v1=1-r/ROWS, v0=1-(r+1)/ROWS, uv=u.geo.attributes.uv;
+    uv.setXY(0,u0,v1); uv.setXY(1,u1,v1); uv.setXY(2,u0,v0); uv.setXY(3,u1,v0); uv.needsUpdate=true; }
   function makeLantern(x,y,z,s,unlit){
-    const g=new THREE.Group(), m=new THREE.Mesh(geoL,unlit?new THREE.MeshBasicMaterial({map:matL.map,color:0x2a1410,side:THREE.DoubleSide}):matL), sp=new THREE.Sprite(gm());
-    sp.scale.set(2.3,2.3,1); if(unlit) sp.material.opacity=0; g.add(sp); g.add(m); g.position.set(x,y,z); g.scale.setScalar(s||1);
-    g.userData={v:rnd(.3,.6),ph:rnd(0,6),sw:rnd(.15,.35),m,sp}; scene.add(g); return g; }
+    const g=new THREE.Group(), sp=new THREE.Sprite(gm()), geo=new THREE.PlaneGeometry(.75,.94);
+    sp.scale.set(1.35,1.35,1); sp.position.set(0,-.2,-.01); if(unlit) sp.material.opacity=0; g.add(sp);
+    const m=new THREE.Mesh(geo,unlit?matU:matL); g.add(m);
+    let m2=null; if(unlit){ m2=new THREE.Mesh(geo,matHL); m2.position.z=.001; g.add(m2); }
+    g.position.set(x,y,z); g.scale.setScalar(s||1);
+    g.userData={v:rnd(.3,.6),ph:rnd(0,6),sw:rnd(.15,.35),m,m2,sp,geo,fr:-1,fph:rnd(0,NF)}; setFrame(g,Math.floor(g.userData.fph)); scene.add(g); return g; }
+  function loadTex(u){ return new Promise((res,rej)=>TL.load(u,t=>{ t.encoding=THREE.sRGBEncoding; t.anisotropy=4; res(t); },undefined,rej)); }
   if(renderer){
-    for(let k=0;k<26;k++) lanterns.push(makeLantern(rnd(-7,7),rnd(-12,10),rnd(-18,-2.5)));
-    hero=makeLantern(0,-.6,4,1.5,true);
+    Promise.all([loadTex('/i/lantern-night/lantern-lit.webp'),loadTex('/i/lantern-night/lantern-unlit.webp')]).then(([a,b])=>{
+      const opt={transparent:true,depthWrite:false};
+      matL=new THREE.MeshBasicMaterial(Object.assign({map:a},opt)); matU=new THREE.MeshBasicMaterial(Object.assign({map:b},opt)); matHL=new THREE.MeshBasicMaterial(Object.assign({map:a,opacity:0},opt));
+      for(let k=0;k<26;k++) lanterns.push(makeLantern(rnd(-7,7),rnd(-12,10),rnd(-18,-2.5)));
+      if(!lit) hero=makeLantern(0,-.6,4,1.5,true);
+    }).catch(()=>{});
   }
   function size(){ Wd=app.clientWidth; Ht=app.clientHeight; if(renderer){ renderer.setSize(Wd,Ht,false); cam.aspect=Wd/Ht; cam.updateProjectionMatrix(); } }
   size(); addEventListener('resize',()=>{ size(); render(); });
@@ -251,7 +259,6 @@ input::placeholder{color:rgba(255,243,220,.5)}
   // ---------- opening: light the lantern ----------
   let litAt=-1;
   function light(){ if(lit) return; lit=true; litAt=performance.now(); tapme.style.transition='opacity .5s'; tapme.style.opacity=0;
-    if(hero){ hero.userData.m.material=matL; }
     setTimeout(()=>animateTo(1), reduce?200:1500); }
 
   // ---------- pointer ----------
@@ -298,7 +305,7 @@ input::placeholder{color:rgba(255,243,220,.5)}
     if(renderer){ const b=sb, r=app.getBoundingClientRect();
       const nx=((b.left-r.left+b.width/2)/Wd)*2-1, ny=-((b.top-r.top)/Ht)*2+1; const v=new THREE.Vector3(nx,ny,.5).unproject(cam), dd=v.sub(cam.position).normalize();
       const tt=(1.5-cam.position.z)/dd.z, pos=cam.position.clone().add(dd.multiplyScalar(tt));
-      mine=makeLantern(pos.x+1.1,pos.y,1.5,.75); mine.userData.v=1.1; mine.userData.wish=wish||'Blessings to Riya & Arjun'; wishTag.textContent=mine.userData.wish; wishTag.style.opacity=1; }
+      if(!matL) return; mine=makeLantern(pos.x,pos.y-.6,1.5,.75); mine.userData.v=1.1; mine.userData.wish=wish||'Blessings to Riya & Arjun'; wishTag.textContent=mine.userData.wish; wishTag.style.opacity=1; }
   });
 
   // ---------- loop ----------
@@ -306,14 +313,14 @@ input::placeholder{color:rgba(255,243,220,.5)}
   function loop(now){ requestAnimationFrame(loop); const dt=Math.min(.05,(now-last)/1000)*(reduce?.4:1); last=now; const tm=now/1000;
     if(!renderer) return;
     const camY=-(i+p)*2.4; cam.position.y=camY; cam.lookAt(0,camY,0);
-    lanterns.forEach(g=>{ const u=g.userData; g.position.y+=u.v*dt; g.position.x+=Math.sin(tm*.6+u.ph)*u.sw*dt; g.rotation.z=Math.sin(tm*.8+u.ph)*.08; g.rotation.y+=dt*.3;
-      u.sp.material.opacity=.62+.14*Math.sin(tm*6+u.ph); if(g.position.y>camY+11){ g.position.y=camY-11; g.position.x=rnd(-6,6); } if(g.position.y<camY-12) g.position.y=camY+10; });
+    lanterns.forEach(g=>{ const u=g.userData; g.position.y+=u.v*dt; g.position.x+=Math.sin(tm*.6+u.ph)*u.sw*dt; g.rotation.z=Math.sin(tm*.8+u.ph)*.06; setFrame(g,Math.floor(tm*4+u.fph)%NF);
+      u.sp.material.opacity=.42+.1*Math.sin(tm*6+u.ph); if(g.position.y>camY+11){ g.position.y=camY-11; g.position.x=rnd(-6,6); } if(g.position.y<camY-12) g.position.y=camY+10; });
     if(hero){ const u=hero.userData;
-      if(!lit){ hero.position.y=-.6+camY+Math.sin(tm*1.4)*.08; hero.rotation.y+=dt*.25; }
-      else{ const k=Math.min(1,(now-litAt)/900); u.sp.material.opacity=.95*k; hero.position.y+=dt*(.2+k*1.2); hero.rotation.y+=dt*.3; hero.position.x+=Math.sin(tm*.7)*dt*.2;
+      if(!lit){ hero.position.y=-.6+camY+Math.sin(tm*1.4)*.08; hero.rotation.z=Math.sin(tm*1.1)*.04; }
+      else{ const k=Math.min(1,(now-litAt)/900); u.sp.material.opacity=.95*k; matHL.opacity=k; matU.opacity=1-k; setFrame(hero,Math.floor(tm*4)%NF); hero.position.y+=dt*(.2+k*1.2); hero.rotation.z=Math.sin(tm*.9)*.05; hero.position.x+=Math.sin(tm*.7)*dt*.2;
         if(hero.position.y>camY+14){ scene.remove(hero); hero=null; } } }
-    if(mine){ const u=mine.userData; mine.position.y+=u.v*dt; mine.position.x+=Math.sin(tm*.6)*.2*dt; mine.rotation.y+=dt*.3; u.sp.material.opacity=.95;
-      const s=project(mine); wishTag.style.transform='translate('+s.x+'px,'+(s.y-34)+'px) translate(-50%,-100%)';
+    if(mine){ const u=mine.userData; mine.position.y+=u.v*dt; mine.position.x+=Math.sin(tm*.6)*.2*dt; mine.rotation.z=Math.sin(tm*.9)*.05; setFrame(mine,Math.floor(tm*4+u.fph)%NF); u.sp.material.opacity=.95;
+      const s=project(mine); wishTag.style.transform='translate('+s.x+'px,'+(s.y+38)+'px) translate(-50%,0)';
       if(mine.position.y>camY+4.2){ wishTag.style.opacity=0; } if(mine.position.y>camY+14){ scene.remove(mine); mine=null; } }
     renderer.render(scene,cam);
   }
