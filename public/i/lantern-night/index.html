@@ -189,7 +189,7 @@ input::placeholder{color:rgba(255,243,220,.5)}
   const dots=document.getElementById('dots'), hint=document.getElementById('hint'), tapme=document.getElementById('tapme'), wishTag=document.getElementById('wishTag');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const rnd=(a,b)=>a+Math.random()*(b-a);
-  let i=0, p=0, anim=null, lit=false, Wd=1, Ht=1;
+  let i=0, p=0, anim=null, lit=false, revealed=false, Wd=1, Ht=1;
   secs.forEach(()=>dots.appendChild(document.createElement('i')));
   secs.forEach(s=>s._kids=[...s.children]);
 
@@ -251,8 +251,8 @@ input::placeholder{color:rgba(255,243,220,.5)}
     content(cur,1,0,1); if(tgt) content(tgt,q,0,dir);
     night.style.opacity=Math.min(1,Math.max(0,(i+p-1)/(N-2)));
     [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
-    dots.style.opacity=lit?1:0;
-    hint.style.opacity=(lit&&i<N-1&&p===0&&i<2)?1:0;
+    dots.style.opacity=revealed?1:0;
+    hint.style.opacity=(revealed&&i<N-1&&p===0&&i<2)?1:0;
   }
   function arrive(){ secs.forEach(s=>s.classList.remove('live')); void app.offsetWidth; secs[i].classList.add('live'); try{navigator.vibrate&&navigator.vibrate(8);}catch(e){} }
   function animateTo(target){
@@ -261,25 +261,32 @@ input::placeholder{color:rgba(255,243,220,.5)}
       if(k<1) anim=requestAnimationFrame(step); else if(target!==0){ i+=target; p=0; render(); arrive(); } };
     anim=requestAnimationFrame(step);
   }
-  const go=d=>{ if(!lit) return; if((d>0&&i<N-1)||(d<0&&i>0)) animateTo(d); };
+  const go=d=>{ if(!revealed) return; if((d>0&&i<N-1)||(d<0&&i>0)) animateTo(d); };
 
   // ---------- opening: light the lantern ----------
   let litAt=-1;
   function light(){ if(lit) return; lit=true; litAt=performance.now(); tapme.style.transition='opacity .5s'; tapme.style.opacity=0;
-    setTimeout(()=>animateTo(1), reduce?200:1500); }
+    secs[0]._kids.forEach(el=>{ el.style.transition='opacity .7s'; el.style.opacity=0; });
+    setTimeout(reveal, reduce?200:1700); }
+  // the sky stays still: the lantern keeps rising on its own while the names fade in beneath it
+  function reveal(){ if(revealed) return; revealed=true; i=1; p=0; secs[0].hidden=true; const s=secs[1]; s.hidden=false; s.style.transform='none';
+    s._kids.forEach(el=>el.style.transition='none'); content(s,0,0,1);
+    const t0=performance.now(), dur=reduce?1:2000;
+    const step=now=>{ const k=Math.min(1,(now-t0)/dur); content(s,k,0,1); if(k<1) requestAnimationFrame(step); else { render(); arrive(); } };
+    requestAnimationFrame(step); }
 
   // ---------- pointer ----------
   let down=null, wheelLock=false;
   const interactive=el=>el.closest('input,button,a,label,output,form');
   app.addEventListener('pointerdown',e=>{ if(interactive(e.target)) return; cancelAnimationFrame(anim);
     down={x:e.clientX,y:e.clientY,t:performance.now(),p0:p,lock:null,moved:false}; });
-  app.addEventListener('pointermove',e=>{ if(!down||!lit) return; const dx=e.clientX-down.x, dy=e.clientY-down.y;
+  app.addEventListener('pointermove',e=>{ if(!down||!revealed) return; const dx=e.clientX-down.x, dy=e.clientY-down.y;
     if(down.lock===null&&(Math.abs(dx)>6||Math.abs(dy)>6)){ down.lock=Math.abs(dy)>=Math.abs(dx)?'y':'x'; if(down.lock==='y') app.setPointerCapture(e.pointerId); }
     if(down.lock!=='y') return; down.moved=true;
     let np=down.p0-dy/Ht; if(np>0&&i===N-1) np=Math.min(np*.25,.12); if(np<0&&i===0) np=0; if(np<0&&i===1) np=Math.max(np*.25,-.12);
     p=Math.max(-1,Math.min(1,np)); render(); });
   app.addEventListener('pointerup',e=>{ if(!down) return; const d=down; down=null;
-    if(!d.moved){ if(!lit){ light(); return; } const y=e.clientY-app.getBoundingClientRect().top; if(y>Ht*.72) go(1); else animateTo(0); return; }
+    if(!d.moved){ if(!lit){ light(); return; } if(!revealed) return; const y=e.clientY-app.getBoundingClientRect().top; if(y>Ht*.72) go(1); else animateTo(0); return; }
     const v=-(e.clientY-d.y)/Math.max(1,performance.now()-d.t); let target=0;
     if(p>.25||v>.45) target=1; if(p<-.25||v<-.45) target=-1;
     if((target>0&&i===N-1)||(target<0&&i<=1)) target=0; animateTo(target); });
@@ -319,12 +326,12 @@ input::placeholder{color:rgba(255,243,220,.5)}
   let last=performance.now();
   function loop(now){ requestAnimationFrame(loop); const dt=Math.min(.05,(now-last)/1000)*(reduce?.4:1); last=now; const tm=now/1000;
     if(!renderer) return;
-    const camY=-(i+p)*2.4; cam.position.y=camY; cam.lookAt(0,camY,0);
+    const camY=-Math.max(0,i+p-1)*2.4; cam.position.y=camY; cam.lookAt(0,camY,0);
     lanterns.forEach(g=>{ const u=g.userData; g.position.y+=u.v*dt; g.position.x+=Math.sin(tm*.6+u.ph)*u.sw*dt; g.rotation.z=Math.sin(tm*.8+u.ph)*.06; setFrame(g,(tm*3+u.fph)%NF);
       u.sp.material.opacity=.42+.1*Math.sin(tm*6+u.ph); if(g.position.y>camY+11){ g.position.y=camY-11; g.position.x=rnd(-6,6); } if(g.position.y<camY-12) g.position.y=camY+10; });
     if(hero){ const u=hero.userData;
       if(!lit){ hero.position.y=-.6+camY+Math.sin(tm*1.4)*.08; hero.rotation.z=Math.sin(tm*1.1)*.04; }
-      else{ const k=Math.min(1,(now-litAt)/900); u.sp.material.opacity=.95*k; matU.opacity=k<1?1:0; setFrame(hero,(tm*3)%NF,k); hero.position.y+=dt*(.2+k*1.2); hero.rotation.z=Math.sin(tm*.9)*.05; hero.position.x+=Math.sin(tm*.7)*dt*.2;
+      else{ const k=Math.min(1,(now-litAt)/900); u.sp.material.opacity=.95*k; matU.opacity=k<1?1:0; setFrame(hero,(tm*3)%NF,k); const r=Math.min(1,Math.max(0,(now-litAt-700)/2600)); hero.position.y+=dt*(.04+.75*r*r*(3-2*r)); hero.rotation.z=Math.sin(tm*.9)*.05; hero.position.x+=Math.sin(tm*.7)*dt*.2;
         if(hero.position.y>camY+14){ scene.remove(hero); hero=null; } } }
     if(mine){ const u=mine.userData; mine.position.y+=u.v*dt; mine.position.x+=Math.sin(tm*.6)*.2*dt; mine.rotation.z=Math.sin(tm*.9)*.05; setFrame(mine,(tm*3+u.fph)%NF); u.sp.material.opacity=.95;
       const s=project(mine); wishTag.style.transform='translate('+s.x+'px,'+(s.y+38)+'px) translate(-50%,0)';
