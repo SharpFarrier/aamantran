@@ -101,35 +101,40 @@ input::placeholder{color:#b99aa1}
 <script id="invite" type="application/json">
 {
   "sample": true,
-  "badge": "PREVIEW · DETAILS TO BE CONFIRMED",
+  "badge": "SAMPLE INVITATION · DETAILS ARE PLACEHOLDERS",
   "couple": { "first": "Manas", "second": "Aanchal" },
   "families": "Together with their families",
   "inviteLine": "request the pleasure of your company\nas they begin their forever",
   "wedding": {
-    "start": "2027-02-12T18:00:00+05:30",
+    "start": "2027-02-12T19:00:00+05:30",
     "end":   "2027-02-12T23:30:00+05:30",
-    "dayNumber": "11 & 12", "monthYear": "February 2027", "weekday": "Thursday & Friday", "city": "[City]",
+    "dayNumber": "11 & 12", "monthYear": "February 2027", "weekday": "Thursday & Friday", "city": "Mumbai",
     "countdownTitle": "Cupid lands in", "countdownNote": "until we say yes, forever"
   },
   "events": [
-    { "name": "[Function one]", "when": "Thu 11 Feb · [time]", "where": "[Venue]", "note": "", "colour": "#f0a6b6" },
-    { "name": "Wedding",        "when": "Fri 12 Feb · [time]", "where": "[Venue]", "note": "", "colour": "#c8304e" }
+    { "name": "Mehendi",  "when": "Thu 11 Feb · 12 pm",  "where": "Poolside Lawn",   "note": "Pastels",            "colour": "#9bc48a" },
+    { "name": "Sangeet",  "when": "Thu 11 Feb · 7:30 pm", "where": "Grand Ballroom",  "note": "Cocktail glam",      "colour": "#b07ad8" },
+    { "name": "Haldi",    "when": "Fri 12 Feb · 10 am",  "where": "Garden Courtyard", "note": "Yellow & white",    "colour": "#f2c14e" },
+    { "name": "Wedding",  "when": "Fri 12 Feb · 7 pm",   "where": "Rose Lawn",       "note": "Traditional, pheras at 9 pm", "colour": "#c8304e" }
   ],
   "venue": {
     "title": "Where Cupid will be waiting",
-    "name": "[Venue name]", "address": "[Venue address]",
-    "notes": [],
-    "mapsQuery": ""
+    "name": "The Rosewood Gardens", "address": "Juhu Tara Road, Juhu, Mumbai 400049",
+    "notes": ["Valet parking at the main gate", "Rooms for outstation guests on 11 & 12 Feb"],
+    "mapsQuery": "Juhu, Mumbai"
   },
   "rsvp": {
-    "replyBy": "[date]",
-    "functions": ["[Function one]", "Wedding"],
+    "replyBy": "15 January 2027",
+    "functions": ["Mehendi", "Sangeet", "Haldi", "Wedding"],
     "maxGuests": 10,
     "whatsapp": "",
     "sheetEndpoint": ""
   },
-  "blessings": ["[Bride's family]", "[Groom's family]"],
-  "contacts": [],
+  "blessings": ["Mrs. & Mr. Sharma", "Mrs. & Mr. Mehta"],
+  "contacts": [
+    { "name": "Rohan", "role": "Manas's brother", "phone": "+91 98XXX XXXXX" },
+    { "name": "Neha",  "role": "Aanchal's sister", "phone": "+91 99XXX XXXXX" }
+  ],
   "closing": "With love, see you there"
 }
 </script>
