@@ -57,6 +57,30 @@ export const DESIGNS: Design[] = [
   { slug: "boho-blossom", name: "Boho Blossom", note: "Terracotta & sage · hand-painted florals", tag: "Painted artwork" },
 ];
 
+// ---- Experiences: interactive invitations (preview video + cover in /public/experiences/<slug>.mp4 / .webp) ----
+// Only experiences whose every element is a finished, realistic render are listed here.
+export type Experience = { slug: string; name: string; line: string; how: string; demo: string };
+
+export const EXPERIENCES: Experience[] = [
+  {
+    slug: "lantern-night",
+    name: "Lantern Night",
+    line: "A single lantern waits in the dusk. One tap and it rises, and a sky of lanterns follows.",
+    how: "Tap to light the lantern",
+    demo: "/i/lantern-night",
+  },
+];
+
+// What every experience comes with, on every plan
+export const EXPERIENCE_INCLUDES: string[] = [
+  "Your names, events and venues",
+  "Event timeline with venue maps",
+  "RSVPs straight to your WhatsApp",
+  "Animated invitation to send to every guest",
+  "Works on every phone, no app needed",
+  "One link to share with all your guests",
+];
+
 // ---- Pricing: plans (each includes everything in the one before it) ----
 export type PlanId = "classic" | "signature" | "bespoke";
 export type Tier = {
