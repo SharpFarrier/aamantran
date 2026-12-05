@@ -74,7 +74,7 @@ input[type=text]{width:100%;font:500 17px "Cormorant Garamond",serif;color:#4a24
 
 <div id="app" aria-label="Wedding invitation prototype">
   <img id="hall" src="/i/palace-test/hall.jpg" alt="">
-  <canvas id="doors" aria-label="Palace doors. Tap or swipe up to open."></canvas>
+  <canvas id="doors" aria-label="Palace doors. Tap to open."></canvas>
   <canvas id="fx" aria-hidden="true"></canvas>
   <div id="rig" hidden>
     <canvas id="back" aria-hidden="true"></canvas>
@@ -87,7 +87,7 @@ input[type=text]{width:100%;font:500 17px "Cormorant Garamond",serif;color:#4a24
         <text id="sealTxt" x="50" y="61" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="30" fill="rgba(255,214,190,.88)">MA</text></svg>
     </button>
   </div>
-  <div class="hint" id="hint">Tap or swipe up to open the doors<i style="transform:rotate(-135deg)"></i></div>
+  <div class="hint" id="hint">Tap to open the doors</div>
   <button class="tb" id="mute" type="button" aria-label="Sound on" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4Z" fill="currentColor"/><path id="wave" d="M16 8.5a4.5 4.5 0 0 1 0 7M18.5 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
   <button class="tb" id="again" type="button" aria-label="Start again"><svg viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2-5M5 4v4h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   <div id="load">Loading doors 0%</div>
@@ -213,10 +213,10 @@ function drawDoors(p){ const c=cx.doors, f=p*(NF-1), i=Math.floor(f), t=f-i; c.c
 
 /* ---------- the scroll: geometry ---------- */
 const S={pw:300,x0:0,top:0,hookY:0,v:0,vmin:0,vmax:0,o:0,omax:0,L:3000,r0:10,k:.2,rotT:0,rotB:0,tie:1};
-function geo(){ S.pw=Math.min(W-64,330); S.x0=(W-S.pw)/2; S.hookY=Math.max(40,H*.06); S.top=S.hookY+Math.max(46,H*.07);
-  const sh=$('sheet'); sh.style.left=S.x0+'px'; sh.style.width=S.pw+'px'; $('rig').style.transformOrigin=W/2+'px '+S.hookY+'px';
+function geo(){ S.pw=Math.min(W-64,330); S.x0=(W-S.pw)/2; S.top=Math.max(64,H*.09);
+  const sh=$('sheet'); sh.style.left=S.x0+'px'; sh.style.width=S.pw+'px'; S.cy=0;
   const ch=$('content').offsetHeight; S.vmax=H-S.top-Math.max(64,H*.09); S.L=ch+40; S.omax=Math.max(0,ch-S.vmax+40);
-  S.k=(30*30-S.r0*S.r0)/S.L; }
+  S.k=(30*30-S.r0*S.r0)/S.L; S.cy=S.top+S.vmax/2; $('rig').style.transformOrigin=W/2+'px '+S.cy+'px'; }
 const rT=()=>Math.sqrt(S.r0*S.r0+S.k*S.o)+2, rB=()=>Math.sqrt(S.r0*S.r0+S.k*Math.max(0,S.L-S.o-S.v))+2;
 
 /* noise tile for parchment fibres */
@@ -240,12 +240,8 @@ function finial(c,x,cy,dir){ const g=c.createRadialGradient(x-3,cy-5,1,x,cy,13);
   c.beginPath(); c.moveTo(x+dir*15,cy-4); c.lineTo(x+dir*24,cy); c.lineTo(x+dir*15,cy+4); c.closePath(); c.fill(); }
 function rod(c,cy,r,rot){ const x1=S.x0-16, x2=S.x0+S.pw+16; cyl(c,x1,x2,cy,9,rot*1.6,'wood'); finial(c,x1,cy,-1); finial(c,x2,cy,1); cyl(c,S.x0-2,S.x0+S.pw+2,cy,r,rot,'paper'); }
 
-function drawScroll(){ if($('rig').hidden) return; const b=cx.back, f=cx.front, rt=rT(), rb=rB(), y1=S.top, y2=S.top+S.v, x0=S.x0, pw=S.pw;
+function drawScroll(){ if($('rig').hidden) return; const b=cx.back, f=cx.front, rt=rT(), rb=rB(), y1=S.cy-S.v/2, y2=S.cy+S.v/2, x0=S.x0, pw=S.pw;
   b.clearRect(0,0,W,H); f.clearRect(0,0,W,H);
-  /* cords to the brass hook */
-  b.strokeStyle='#7a2a20'; b.lineWidth=2.2; b.beginPath(); b.moveTo(x0-12,y1); b.lineTo(W/2,S.hookY); b.lineTo(x0+pw+12,y1); b.stroke();
-  b.strokeStyle='rgba(230,180,90,.7)'; b.lineWidth=.8; b.setLineDash([3,3]); b.stroke(); b.setLineDash([]);
-  const hg=b.createRadialGradient(W/2-2,S.hookY-3,1,W/2,S.hookY,8); hg.addColorStop(0,'#fff0c2'); hg.addColorStop(1,'#7a5520'); b.fillStyle=hg; b.beginPath(); b.arc(W/2,S.hookY,6,0,7); b.fill();
   /* parchment sheet with its shadow on the wall */
   if(S.v>rt+rb-2){ b.save(); b.shadowColor='rgba(40,14,4,.55)'; b.shadowBlur=28; b.shadowOffsetY=16; b.fillStyle='#f1dfbd'; b.fillRect(x0,y1,pw,S.v); b.restore();
     const lg=b.createLinearGradient(x0,0,x0+pw,0); lg.addColorStop(0,'#d9bf92'); lg.addColorStop(.08,'#f3e3c3'); lg.addColorStop(.5,'#f8ecd2'); lg.addColorStop(.92,'#f1dfbd'); lg.addColorStop(1,'#d2b585');
@@ -264,7 +260,7 @@ function drawScroll(){ if($('rig').hidden) return; const b=cx.back, f=cx.front, 
   if(S.tie>0){ const a=S.tie, rg=f.createLinearGradient(W/2-8,0,W/2+8,0); rg.addColorStop(0,'#b45a12'); rg.addColorStop(.5,'#f2a53c'); rg.addColorStop(1,'#b45a12');
     f.globalAlpha=a; f.fillStyle=rg; f.fillRect(W/2-8,y1-rt-3+(1-a)*40,16,(y2+rb)-(y1-rt)+6); f.globalAlpha=1; }
   const sh=$('sheet'); sh.style.top=y1+'px'; sh.style.height=Math.max(0,S.v)+'px'; sh.style.clipPath=`inset(${rt}px 0 ${rb}px 0)`;
-  $('content').style.transform=`translateY(${-S.o}px)`;
+  $('content').style.transform=`translateY(${S.top-y1-S.o}px)`;
   const sl=$('seal'); sl.style.left=W/2+'px'; sl.style.top=(y1+rt)+'px'; }
 
 /* petals drifting in the hall */
@@ -278,18 +274,18 @@ let phase=0, swing={a:0,t:0};
 function say(t,up){ hint.innerHTML=t+'<i></i>'; hint.classList.toggle('up',!!up); hint.style.opacity=t?1:0; }
 function anim(dur,fn,done,ease){ const t0=performance.now(); const st=now=>{ const k=Math.min(1,(now-t0)/(reduce?1:dur)); fn(k<1?(ease?ease(k):1-Math.pow(1-k,3)):1); if(k<1) requestAnimationFrame(st); else done&&done(); }; requestAnimationFrame(st); }
 /* a royal opening: a breath before the doors move, a slow heavy swing, then an unhurried walk through */
-const sine=k=>-(Math.cos(Math.PI*k)-1)/2, outq=k=>1-Math.pow(1-k,2), inq=k=>k*k;
-const TL=[{to:3/100,ms:900,e:inq},{to:75/100,ms:5600,e:sine},{to:1,ms:3200,e:outq}];
-function openDoors(){ if(phase!==0) return; phase=.5; say(''); creak(6.2); let seg=TL.findIndex(s=>door<s.to-1e-4); if(seg<0) seg=TL.length;
-  const run=i=>{ if(i>=TL.length){ door=1; setTimeout(walkIn,reduce?0:400); return; } const from=door, s=TL[i];
-    anim(s.ms*(s.to-from)/(s.to-(i?TL[i-1].to:0)),k=>{ door=from+(s.to-from)*k; drawDoors(door); },()=>run(i+1),s.e); };
-  run(seg); }
+/* each frame's time in the original 24 fps render, so tapping plays it exactly at the video's pace */
+const FT=Array.from({length:NF},(_,i)=>(i<4?[0,6,12,18][i]:i<76?20+Math.round((i-4)*140/71)*29/140:51+(i-76)*2)/24);
+function openDoors(){ if(phase!==0) return; phase=.5; say(''); const total=FT[NF-1]; creak(total+.4); const t0=performance.now();
+  const st=now=>{ const t=Math.min(total,(now-t0)/1000); let k=1; while(k<NF-1&&FT[k]<t) k++; const a=FT[k-1], b=FT[k], f=(k-1)+(b>a?(t-a)/(b-a):1);
+    door=Math.min(1,f/(NF-1)); drawDoors(door); if(t<total) requestAnimationFrame(st); else { door=1; setTimeout(walkIn,reduce?0:300); } };
+  requestAnimationFrame(st); }
 function walkIn(){ phase=1; say(''); app.classList.add('inside'); drone();
   setTimeout(()=>{ $('rig').hidden=false; geo(); S.o=0; S.tie=1; S.v=rT()+rB(); S.vmin=S.v; drawScroll();
     const rig=$('rig'); anim(1900,k=>{ rig.style.transform=`translateY(${(1-k)*-H*.7}px)`; },()=>{ swing={a:.06,t:performance.now()}; phase=2; say('Tap the seal'); }); },reduce?0:2400); }
 $('seal').addEventListener('click',e=>{ e.stopPropagation(); if(phase!==2) return; audio(); snap(); $('seal').classList.add('go'); say('');
-  anim(700,k=>{ S.tie=1-k; drawScroll(); },()=>{ phase=3; const v0=S.v; anim(600,k=>{ S.v=v0+46*k; rollFrom(v0+46*k); drawScroll(); }); say('Pull the scroll down'); }); });
-function rollFrom(v){ S.rotB=v/ Math.max(10,rB()); }
+  anim(700,k=>{ S.tie=1-k; drawScroll(); },()=>{ phase=3; const v0=S.v; anim(600,k=>{ S.v=v0+46*k; rollFrom(v0+46*k); drawScroll(); }); say('Pull to open the scroll'); }); });
+function rollFrom(v){ S.rotB=v/2/Math.max(10,rB()); S.rotT=-v/2/Math.max(10,rT()); }
 function finishUnroll(){ const v0=S.v; anim(Math.max(400,(S.vmax-v0)*2.2),k=>{ const nv=v0+(S.vmax-v0)*k; rustle(Math.abs(nv-S.v)); S.v=nv; rollFrom(nv); drawScroll(); },()=>{ rustle(0); phase=4; swing={a:.018,t:performance.now()}; say('Swipe up to read',true); }); }
 
 /* ---------- touch: doors, unroll, read ---------- */
@@ -298,22 +294,21 @@ const ui=el=>el.closest('input,button,a,label,output,form');
 app.addEventListener('pointerdown',e=>{ if(ui(e.target)&&phase!==0) return; audio(); cancelAnimationFrame(inert); drag={x:e.clientX,y:e.clientY,t:performance.now(),d0:door,v0:S.v,o0:S.o,ly:e.clientY,lt:performance.now(),moved:false}; try{app.setPointerCapture(e.pointerId);}catch(_){} });
 app.addEventListener('pointermove',e=>{ if(!drag) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y; if(Math.abs(dx)+Math.abs(dy)>6) drag.moved=true;
   const now=performance.now(); vel=(e.clientY-drag.ly)/Math.max(1,now-drag.lt); drag.ly=e.clientY; drag.lt=now;
-  if(phase===0){ door=Math.max(0,Math.min(1,drag.d0+(Math.abs(dx)-dy)/(H*1.1))); drawDoors(door); say(''); }
-  if(phase===3){ const nv=Math.max(S.vmin,Math.min(S.vmax,drag.v0+dy)); rustle(Math.abs(nv-S.v)); S.v=nv; rollFrom(nv); drawScroll(); }
+  if(phase===3){ const nv=Math.max(S.vmin,Math.min(S.vmax,drag.v0+2*Math.abs(dy))); rustle(Math.abs(nv-S.v)); S.v=nv; rollFrom(nv); drawScroll(); }
   if(phase===4){ const no=Math.max(-30,Math.min(S.omax+30,drag.o0-dy)); rustle(Math.abs(no-S.o)); setO(no); if(S.o>40) say(''); } });
 app.addEventListener('pointerup',e=>{ if(!drag) return; const d=drag; drag=null; rustle(0);
-  if(phase===0){ if(!d.moved||door>.3) { if(!d.moved) creak.skip=0; openDoors(); } else anim(400,k=>{ drawDoors(d.d0+(door-d.d0)*(1-k)); },()=>{ door=d.d0; }); }
+  if(phase===0){ if(!d.moved) openDoors(); }
   else if(phase===3){ if(!d.moved||S.v>S.vmin+(S.vmax-S.vmin)*.3||vel>.4) finishUnroll(); }
   else if(phase===4){ glide(-vel*16); } });
 function setO(o){ const d=o-S.o; S.o=o; S.rotT+=d/rT(); S.rotB+=d/rB(); drawScroll(); }
 function glide(v){ const step=()=>{ v*=.94; let no=S.o+v; if(no<0){ no+=(0-no)*.25; v*=.5; } if(no>S.omax){ no+=(S.omax-no)*.25; v*=.5; } rustle(Math.abs(v)); setO(no); if(Math.abs(v)>.2||S.o<-.5||S.o>S.omax+.5) inert=requestAnimationFrame(step); else rustle(0); }; inert=requestAnimationFrame(step); }
-app.addEventListener('wheel',e=>{ if(phase===4){ setO(Math.max(0,Math.min(S.omax,S.o+e.deltaY*.6))); rustle(Math.min(30,Math.abs(e.deltaY))); clearTimeout(rustle.t); rustle.t=setTimeout(()=>rustle(0),120); } else if(phase===0&&e.deltaY>0) openDoors(); else if(phase===3&&e.deltaY>0) finishUnroll(); },{passive:true});
+app.addEventListener('wheel',e=>{ if(phase===4){ setO(Math.max(0,Math.min(S.omax,S.o+e.deltaY*.6))); rustle(Math.min(30,Math.abs(e.deltaY))); clearTimeout(rustle.t); rustle.t=setTimeout(()=>rustle(0),120); } else if(phase===3&&e.deltaY>0) finishUnroll(); },{passive:true});
 addEventListener('keydown',e=>{ if(e.target.closest&&e.target.closest('input')) return; const k=e.key;
   if(phase===0&&(k==='Enter'||k===' '||k==='ArrowUp')){ openDoors(); e.preventDefault(); }
   else if(phase===3&&(k==='ArrowDown'||k===' ')){ finishUnroll(); e.preventDefault(); }
   else if(phase===4&&(k==='ArrowDown'||k==='ArrowUp'||k==='PageDown'||k==='PageUp')){ const d=(k.endsWith('Down')?1:-1)*(k.startsWith('Page')?S.vmax*.8:80); glide(d*.06); e.preventDefault(); } });
 function rustle(sp){ if(!rustleG) return; rustleG.gain.setTargetAtTime(Math.min(.32,sp*.03),AC.currentTime,.05); }
-$('again').onclick=()=>{ phase=0; door=0; drawDoors(0); app.classList.remove('inside'); $('rig').hidden=true; $('rig').style.transform=''; const sl=$('seal'); sl.classList.remove('go'); S.o=0; say('Tap or swipe up to open the doors',true); };
+$('again').onclick=()=>{ phase=0; door=0; drawDoors(0); app.classList.remove('inside'); $('rig').hidden=true; $('rig').style.transform=''; const sl=$('seal'); sl.classList.remove('go'); S.o=0; say('Tap to open the doors'); };
 
 /* gentle swing of the hanging scroll */
 let last=performance.now();
@@ -322,7 +317,7 @@ function loop(now){ requestAnimationFrame(loop); const dt=Math.min(.05,(now-last
   if(!reduce) drawFx(dt); }
 requestAnimationFrame(loop);
 document.fonts&&document.fonts.ready.then(()=>{ if(!$('rig').hidden){ geo(); drawScroll(); } });
-size(); say('Tap or swipe up to open the doors',true);
+size(); say('Tap to open the doors');
 }
 </script>
 
