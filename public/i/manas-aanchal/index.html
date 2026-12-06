@@ -8,14 +8,14 @@
 <meta property="og:title" content="Manas & Aanchal · You are invited">
 <meta property="og:description" content="Tap the seal to open your invitation.">
 <title>Manas &amp; Aanchal · Wedding invitation</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Playfair+Display:ital,wght@1,400;1,500&display=swap">
 <style>
 /* Watercolour Mauve. A painted, scrolling invitation: wax-seal envelope opening, then one long page.
    Single light mauve look by choice (the paper is the brand). */
 :root{
   --ink:#4b2633; --plum:#7b3a55; --plum2:#94506c; --mauve:#a86b82; --soft:#7a5562; --gold:#b38654; --gold2:#d2ae7c;
   --paper:#fbf5f3; --line:rgba(123,58,85,.2); --card:rgba(255,250,249,.62);
-  --f-ui:"Jost",system-ui,sans-serif; --f-serif:"Cormorant Garamond",Georgia,serif; --f-script:"Pinyon Script",cursive;
+  --f-ui:"Jost",system-ui,sans-serif; --f-serif:"Cormorant Garamond",Georgia,serif; --f-script:"Playfair Display",Georgia,serif;
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -32,7 +32,7 @@ body.sealed{overflow:hidden}
 section{position:relative;z-index:1;padding:76px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 .cap{font-family:var(--f-ui);font-size:.66rem;letter-spacing:.32em;text-transform:uppercase;color:var(--soft)}
 .sc{font-family:var(--f-serif);font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--plum);font-size:1.7rem}
-.script{font-family:var(--f-script);color:var(--plum);line-height:1.1;font-weight:400}
+.script{font-family:var(--f-script);font-style:italic;color:var(--plum);line-height:1.12;font-weight:400;letter-spacing:-.005em}
 .serif{font-family:var(--f-serif);color:var(--soft);font-size:1.12rem;line-height:1.55}
 .it{font-style:italic}
 .div{display:flex;align-items:center;gap:10px;color:var(--gold)}
@@ -75,7 +75,7 @@ a{color:inherit}
 .hero{padding-top:0;gap:10px}
 .hero .paint{margin:0 -28px;width:calc(100% + 56px)}
 .mono{width:86px;height:86px;margin-top:-40px;position:relative}
-.names{font-size:3.4rem;line-height:1.05;margin:4px 0}
+.names{font-size:2.7rem;line-height:1.1;margin:4px 0}
 .date-line{display:flex;align-items:center;gap:14px;font-family:var(--f-serif);color:var(--ink)}
 .date-line .d{font-size:2.4rem;font-weight:500;line-height:1}
 .date-line .m{font-size:1rem;letter-spacing:.24em;text-transform:uppercase}
@@ -95,8 +95,8 @@ a{color:inherit}
 
 /* ---------- families ---------- */
 .person{display:flex;flex-direction:column;align-items:center;gap:4px}
-.ini{width:62px;height:62px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--f-script);font-size:2rem;color:var(--plum);background:rgba(255,255,255,.5);margin-bottom:6px}
-.person .script{font-size:2.8rem}
+.ini{width:62px;height:62px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--f-script);font-style:italic;font-size:1.5rem;color:var(--plum);background:rgba(255,255,255,.5);margin-bottom:6px}
+.person .script{font-size:2.1rem}
 .full{font-family:var(--f-serif);letter-spacing:.24em;text-transform:uppercase;font-size:.8rem;color:var(--ink)}
 .rel{font-family:var(--f-serif);font-size:1rem;color:var(--soft);line-height:1.5}
 .rel b{display:block;font-family:var(--f-ui);font-weight:400;font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-top:8px}
@@ -109,7 +109,7 @@ a{color:inherit}
 .ev-rail{position:absolute;left:19.5px;top:44px;bottom:-30px;width:1px;background:linear-gradient(var(--line),transparent)}
 .ev:last-child .ev-rail{display:none}
 .ev-w{font:500 .62rem var(--f-ui);letter-spacing:.24em;text-transform:uppercase;color:var(--soft);margin:12px 0 2px}
-.ev-n{font-family:var(--f-script);font-size:2.4rem;color:var(--plum);line-height:1.15}
+.ev-n{font-family:var(--f-script);font-style:italic;font-size:1.75rem;color:var(--plum);line-height:1.15}
 .ev-p{font-family:var(--f-serif);font-size:1.02rem;color:var(--soft)}
 .ev-dc{display:inline-flex;align-items:center;gap:8px;margin:8px 0 10px;font-size:.78rem;color:var(--soft)}
 .ev-dc i{width:12px;height:12px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.8)}
@@ -214,7 +214,7 @@ input::placeholder{color:#b59aa4}
     <div class="sc" style="font-size:1.05rem" id="envNames"></div>
     <div class="cap" style="font-size:.58rem">Tap the seal to open</div>
   </div>
-  <div class="env-card" id="envCard" data-y="540"><div class="cap" style="font-size:.55rem">Together with their families</div><div class="script" id="letterNames" style="font-size:2.3rem;margin-top:4px"></div></div>
+  <div class="env-card" id="envCard" data-y="540"><div class="cap" style="font-size:.55rem">Together with their families</div><div class="script" id="letterNames" style="font-size:1.75rem;margin-top:4px"></div></div>
 </div>
 
 <div class="badge" id="badge"></div>
@@ -346,7 +346,7 @@ const ICON={
 const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]||ICON.leaf}</svg>`;
 const monogram=`<svg class="mono" viewBox="0 0 90 90" aria-hidden="true"><circle cx="45" cy="45" r="40" fill="rgba(255,250,249,.85)" stroke="#b38654"/><circle cx="45" cy="45" r="35" fill="none" stroke="rgba(179,134,84,.4)"/>
   <path d="M45 14 C42 20 42 24 45 27 C48 24 48 20 45 14Z M45 27 C40 22 34 22 32 24 C36 28 41 28 45 27Z M45 27 C50 22 56 22 58 24 C54 28 49 28 45 27Z" fill="#c9a06a"/>
-  <text x="45" y="60" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="28" fill="#7b3a55">${e(A.name[0])}${e(B.name[0])}</text></svg>`;
+  <text x="45" y="60" text-anchor="middle" font-family="Playfair Display, Georgia, serif" font-style="italic" font-size="22" fill="#7b3a55">${e(A.name[0])}${e(B.name[0])}</text></svg>`;
 const tile=id=>`<div class="tile" id="${id}"><div class="half t"><span>00</span></div><div class="half b"><span>00</span></div><div class="flap ft"><span>00</span></div><div class="flap fb"><span>00</span></div></div>`;
 const ymd=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');
 const cal='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(A.name+' & '+B.name+' — Wedding')+'&dates='+ymd(W.start)+'/'+ymd(W.end)+'&location='+encodeURIComponent([V.name,V.address].filter(Boolean).join(', '));
@@ -385,10 +385,10 @@ document.getElementById('page').innerHTML=`
   <div class="sprig" style="left:-16px;top:30px;transform:rotate(-14deg)">${sprig(false)}</div>
   ${C.blessingsFrom&&C.blessingsFrom.length?`<div class="cap rv">With the blessings of</div>
   <div class="serif rv d1" style="color:var(--ink)">${C.blessingsFrom.map(e).join('<br><span style="font-size:.8rem;color:var(--gold)">&amp;</span><br>')}</div>`:''}
-  <h2 class="script rv d2" style="font-size:3.2rem;margin:18px 0 6px">Our families</h2>
+  <h2 class="script rv d2" style="font-size:2.4rem;margin:18px 0 6px">Our families</h2>
   <div class="card" style="display:flex;flex-direction:column;gap:30px;padding:30px 18px">
     ${person(B)}
-    <div class="div rv" style="font-family:var(--f-script);font-size:1.8rem">&amp;</div>
+    <div class="div rv" style="font-family:var(--f-script);font-style:italic;font-size:1.5rem">&amp;</div>
     ${person(A)}
     <div class="serif it rv" style="font-size:1.05rem">Two families, one celebration.<br>We would be honoured by your presence and blessings.</div>
   </div>
@@ -397,7 +397,7 @@ document.getElementById('page').innerHTML=`
 <section aria-label="The celebrations">
   <div class="sprig" style="right:-12px;top:40px;transform:rotate(10deg)">${sprig(true)}</div>
   <div class="cap rv">Schedule of events</div>
-  <h2 class="script rv d1" style="font-size:3.2rem;margin:0 0 18px">The celebrations</h2>
+  <h2 class="script rv d1" style="font-size:2.4rem;margin:0 0 18px">The celebrations</h2>
   <div class="evs">${C.events.map(v=>`
     <div class="ev rv">
       <div style="position:relative"><div class="ev-ic">${ic(v.icon)}</div><div class="ev-rail"></div></div>
@@ -415,7 +415,7 @@ document.getElementById('page').innerHTML=`
 
 <section aria-label="Venue">
   <div class="cap rv">The venues</div>
-  <h2 class="script rv d1" style="font-size:3.2rem;margin:0 0 10px">Where we'll celebrate</h2>
+  <h2 class="script rv d1" style="font-size:2.4rem;margin:0 0 10px">Where we'll celebrate</h2>
   <div class="frame paint rv d2" style="width:100%">${scene('venue',++uid)}</div>
   ${(C.venues||[V]).map(x=>`<div class="card rv" style="margin-top:6px">
     ${x.day?`<div class="cap" style="font-size:.58rem">${e(x.day)}</div>`:''}
@@ -428,7 +428,7 @@ document.getElementById('page').innerHTML=`
 <section aria-label="RSVP">
   <div class="sprig" style="left:-14px;top:20px;transform:rotate(-20deg)">${sprig(false)}</div>
   <div class="cap rv">Kindly reply</div>
-  <h2 class="script rv d1" style="font-size:3.2rem;margin:0">Will you join us?</h2>
+  <h2 class="script rv d1" style="font-size:2.4rem;margin:0">Will you join us?</h2>
   <div class="serif it rv d1" style="font-size:1rem">Please respond by ${e(R.replyBy)}</div>
   <div class="card rv d2" style="padding:20px 18px">
     <div class="q">
@@ -469,7 +469,7 @@ document.getElementById('page').innerHTML=`
       </div>
       <div class="pane" data-p="6" hidden style="align-items:center;justify-content:center;text-align:center">
         ${monogram.replace('class="mono"','class="mono" style="margin:0"')}
-        <div class="script" style="font-size:2.6rem" id="thx"></div>
+        <div class="script" style="font-size:2rem" id="thx"></div>
         <div class="serif" id="thxMsg"></div>
         ${C.sample?'<div class="cap" style="font-size:.56rem">Preview · nothing was sent</div>':''}
         <button type="button" class="back" data-go="1">Change my reply</button>
@@ -481,7 +481,7 @@ document.getElementById('page').innerHTML=`
 <section aria-label="Closing" style="padding-bottom:30px">
   <div class="sprig" style="right:-10px;top:10px;transform:rotate(16deg)">${sprig(true)}</div>
   <div class="cap rv">Until our forever begins</div>
-  <h2 class="script rv d1" style="font-size:3.4rem;margin:6px 0">${e(A.name)} <span style="font-size:.6em;color:var(--gold)">&amp;</span> ${e(B.name)}</h2>
+  <h2 class="script rv d1" style="font-size:2.6rem;margin:6px 0">${e(A.name)} <span style="font-size:.6em;color:var(--gold)">&amp;</span> ${e(B.name)}</h2>
   <div class="div rv d2">✦</div>
   <div class="serif it rv d2">${e(C.closing.line)}<br><span style="color:var(--ink);font-style:normal">${e(C.closing.families)}</span></div>
   ${C.contacts&&C.contacts.length?`<div class="rv d3" style="margin-top:14px"><div class="cap" style="font-size:.56rem;margin-bottom:8px">For any questions</div>${C.contacts.map(c=>`<div class="serif" style="font-size:1rem">${e(c.name)}, ${e(c.role)} · <span style="user-select:all;-webkit-user-select:all">${e(c.phone)}</span></div>`).join('')}</div>`:''}
