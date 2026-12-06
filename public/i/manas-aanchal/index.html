@@ -45,10 +45,11 @@ section{position:relative;z-index:1;padding:76px 28px;text-align:center;display:
 a{color:inherit}
 .link{font:500 .64rem var(--f-ui);letter-spacing:.24em;text-transform:uppercase;color:var(--plum);text-decoration:none;display:inline-flex;gap:6px;align-items:center;border-bottom:1px solid rgba(123,58,85,.3);padding-bottom:2px}
 .paint{width:100%;display:block}
-.paint svg{display:block;width:100%;height:auto}
+.paint svg,.paint img{display:block;width:100%;height:auto}
 .fade-b{-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
 .frame{border-radius:14px;overflow:hidden;box-shadow:0 16px 30px -22px rgba(75,38,51,.7);border:3px solid rgba(255,250,249,.8)}
-.sprig{position:absolute;width:92px;pointer-events:none;opacity:.9}
+.sprig{position:absolute;width:92px;pointer-events:none}
+.sprig img{display:block;width:100%;height:auto}
 .rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 .rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}.rv.d4{transition-delay:.48s}
@@ -151,8 +152,8 @@ input::placeholder{color:#b59aa4}
 
 .foot{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(122,85,98,.7);padding:26px 0 34px;text-align:center;position:relative;z-index:1}
 .badge{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:15;font-size:.52rem;letter-spacing:.28em;color:rgba(75,38,51,.55);background:rgba(255,250,249,.55);padding:4px 10px;border-radius:999px;white-space:nowrap;pointer-events:none}
-.petal{position:fixed;top:-30px;z-index:12;width:14px;height:12px;pointer-events:none;opacity:0;animation:fall linear infinite}
-.petal svg{width:100%;height:100%}
+.petal{position:fixed;top:-30px;z-index:12;width:18px;height:18px;pointer-events:none;opacity:0;animation:fall linear infinite}
+.petal img{width:100%;height:100%;object-fit:contain}
 @keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:.85}90%{opacity:.7}100%{opacity:0;transform:translate(var(--dx),105vh) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.petal{display:none}.seal::after{animation:none}.pane{animation:none!important}}
 </style>
@@ -179,12 +180,12 @@ input::placeholder{color:#b59aa4}
     "venueShort": "Gulmohar Bagh & Eden Palace"
   },
   "events": [
-    { "name": "Haldi & Mehendi", "when": "Day one · Thu, 11 Feb", "where": "Gulmohar Bagh", "dress": "", "dot": "#e2b64a", "scene": "haldi",   "icon": "sun" },
-    { "name": "Cocktail",        "when": "Day one · Thu, 11 Feb", "where": "Gulmohar Bagh", "dress": "", "dot": "#7b3a55", "scene": "sangeet", "icon": "music" },
-    { "name": "Saath Son",       "when": "Day two · Fri, 12 Feb", "where": "Eden Palace",   "dress": "", "dot": "#9fb38f", "scene": "mehendi", "icon": "leaf" },
-    { "name": "Baraat",          "when": "Day two · Fri, 12 Feb", "where": "Eden Palace",   "dress": "", "dot": "#c98aa2", "scene": "venue",   "icon": "music" },
-    { "name": "Reception",       "when": "Day two · Fri, 12 Feb", "where": "Eden Palace",   "dress": "", "dot": "#b38654", "scene": "sangeet", "icon": "sun" },
-    { "name": "Pheras",          "when": "Day two · Fri, 12 Feb", "where": "Eden Palace",   "dress": "", "dot": "#e6b9c3", "scene": "wedding", "icon": "flame" }
+    { "name": "Haldi & Mehendi", "when": "Day one · Thu, 11 Feb", "where": "Gulmohar Bagh", "dress": "", "dot": "#e2b64a", "scene": "haldi",   "img": "haldi",     "icon": "sun" },
+    { "name": "Cocktail",        "when": "Day one · Thu, 11 Feb", "where": "Gulmohar Bagh", "dress": "", "dot": "#7b3a55", "scene": "sangeet", "img": "cocktail",  "icon": "music" },
+    { "name": "Saath Son",       "when": "Day two · Fri, 12 Feb", "where": "Eden Palace",   "dress": "", "dot": "#9fb38f", "scene": "mehendi", "img": "saathson",  "icon": "leaf" },
+    { "name": "Baraat",          "when": "Day two · Fri, 12 Feb", "where": "Eden Palace",   "dress": "", "dot": "#c98aa2", "scene": "venue",   "img": "baraat",    "icon": "music" },
+    { "name": "Reception",       "when": "Day two · Fri, 12 Feb", "where": "Eden Palace",   "dress": "", "dot": "#b38654", "scene": "sangeet", "img": "reception", "icon": "sun" },
+    { "name": "Pheras",          "when": "Day two · Fri, 12 Feb", "where": "Eden Palace",   "dress": "", "dot": "#e6b9c3", "scene": "wedding", "img": "pheras",    "icon": "flame" }
   ],
   "venue": { "name": "Eden Palace", "address": "", "mapsQuery": "Eden Palace", "travel": [] },
   "venues": [
@@ -241,6 +242,7 @@ const arch=(x,y,w,h,fill)=>`<path d="M${x} ${y+h} L${x} ${y+w*.55} Q${x} ${y} ${
 const dome=(cx,by,w,h,fill)=>`<path d="M${cx-w/2} ${by} C${cx-w/2} ${by-h*.55} ${cx-w*.18} ${by-h*.8} ${cx} ${by-h} C${cx+w*.18} ${by-h*.8} ${cx+w/2} ${by-h*.55} ${cx+w/2} ${by} Z" fill="${fill}"/><line x1="${cx}" y1="${by-h}" x2="${cx}" y2="${by-h-10}" stroke="#b38654" stroke-width="1.5"/>`;
 const chhatri=(cx,by,s,fill,shade)=>`<g>${dome(cx,by-s*.9,s*1.1,s*.7,fill)}<rect x="${cx-s*.58}" y="${by-s*.95}" width="${s*1.16}" height="${s*.08}" fill="${shade}"/>${[-.45,-.15,.15,.45].map(o=>`<rect x="${cx+o*s-1.5}" y="${by-s*.88}" width="3" height="${s*.88}" fill="${shade}"/>`).join('')}</g>`;
 
+const IMG='/i/manas-aanchal/scenes/';
 function palace(id){
   const stone='#f3e6dc', sh='#cfa9ae', ar='#b5838f';
   const body=`<g id="pal${id}">
@@ -330,11 +332,7 @@ function scene(kind,id){
     ${bloom(24,150,14,9,'#c27d98')}${bloom(298,152,14,9,'#c27d98')}${bloom(70,160,10,7,'#d9a3b6')}${bloom(250,162,10,7,'#d9a3b6')}`; }
   return `<svg viewBox="0 0 320 190" role="img" aria-label="Watercolour painting for ${kind}"><defs>${wcDefs(id,(id*7)%50+1)}${defs}</defs><g filter="url(#wc${id})">${art}</g>${paper(id,320,190)}</svg>`;
 }
-const sprig=(flip)=>`<svg viewBox="0 0 100 120" aria-hidden="true" style="${flip?'transform:scaleX(-1)':''}">
-  <path d="M10 118 C30 90 40 60 62 30" stroke="#8f9e86" stroke-width="2" fill="none"/>
-  <path d="M30 86 C14 80 10 66 14 58 C26 62 32 74 30 86Z" fill="#9aa98f" opacity=".85"/><path d="M44 64 C58 62 66 50 64 42 C52 44 44 54 44 64Z" fill="#8f9e86" opacity=".85"/>
-  <path d="M62 30 C52 22 54 8 66 6 C78 4 86 14 80 24 C76 32 68 34 62 30Z" fill="#b5768e"/><path d="M64 26 C60 18 66 10 72 12 C78 14 76 22 70 24" stroke="#8e4e68" stroke-width="1.4" fill="none"/>
-  <path d="M60 30 C64 36 72 36 76 30" stroke="#8f9e86" stroke-width="1.6" fill="none"/></svg>`;
+const sprig=(flip)=>`<img src="${IMG}rose-sprig.webp" width="240" height="288" alt="" aria-hidden="true" loading="lazy" decoding="async" style="${flip?'transform:scaleX(-1)':''}">`;
 const ICON={
  leaf:'<path d="M5 19C5 10 11 4 20 4c0 9-6 15-15 15Z M5 19 13 11" fill="none" stroke="currentColor" stroke-width="1.4"/>',
  music:'<path d="M9 18V6l10-2v12" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="7" cy="18" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17" cy="16" r="2" fill="none" stroke="currentColor" stroke-width="1.4"/>',
@@ -359,7 +357,7 @@ const NQ=4;
 
 document.getElementById('page').innerHTML=`
 <section class="hero" aria-label="Welcome">
-  <div class="paint fade-b rv in">${palace(++uid)}</div>
+  <div class="paint fade-b rv in"><img src="${IMG}palace.webp" width="1000" height="825" alt="Rendered palace courtyard with a reflecting pool at dusk" decoding="async"></div>
   ${monogram}
   <div class="cap rv">Together with their families</div>
   <h1 class="script names rv d1" style="margin:0">${e(A.name)} <span style="font-size:.6em;color:var(--gold)">&amp;</span> ${e(B.name)}</h1>
@@ -402,7 +400,7 @@ document.getElementById('page').innerHTML=`
     <div class="ev rv">
       <div style="position:relative"><div class="ev-ic">${ic(v.icon)}</div><div class="ev-rail"></div></div>
       <div>
-        <div class="frame paint">${scene(v.scene,++uid)}</div>
+        <div class="frame paint">${v.img?`<img src="${IMG}${e(v.img)}.webp" width="960" height="570" alt="${e(v.name)}" loading="lazy" decoding="async">`:scene(v.scene,++uid)}</div>
         <div class="ev-w">${e(v.when)}</div>
         <div class="ev-n">${e(v.name)}</div>
         <div class="ev-p">${e(v.where)}</div>
@@ -416,7 +414,7 @@ document.getElementById('page').innerHTML=`
 <section aria-label="Venue">
   <div class="cap rv">The venues</div>
   <h2 class="script rv d1" style="font-size:2.4rem;margin:0 0 10px">Where we'll celebrate</h2>
-  <div class="frame paint rv d2" style="width:100%">${scene('venue',++uid)}</div>
+  <div class="frame paint rv d2" style="width:100%"><img src="${IMG}venue.webp" width="960" height="570" alt="Palace courtyard with a fountain" loading="lazy" decoding="async"></div>
   ${(C.venues||[V]).map(x=>`<div class="card rv" style="margin-top:6px">
     ${x.day?`<div class="cap" style="font-size:.58rem">${e(x.day)}</div>`:''}
     <div style="font-family:var(--f-serif);font-weight:500;color:var(--plum);font-size:1.7rem;margin:4px 0 2px">${e(x.name)}</div>
@@ -530,7 +528,7 @@ function startReveals(){
 /* ---------- drifting petals ---------- */
 function spawnPetals(){ if(reduce) return; const cols=['#c98aa2','#e1b3c2','#b5768e','#efd2da'];
   for(let k=0;k<9;k++){ const d=document.createElement('div'); d.className='petal';
-    d.innerHTML=`<svg viewBox="0 0 14 12" aria-hidden="true"><path d="M1 6C3 1 9 0 13 3 10 9 4 11 1 6Z" fill="${cols[k%4]}"/></svg>`;
+    d.innerHTML=`<img src="${IMG}petal${k%3}.webp" alt="" aria-hidden="true">`;
     d.style.left=(5+Math.random()*90)+'%'; d.style.animationDuration=(14+Math.random()*12)+'s'; d.style.animationDelay=(Math.random()*14)+'s';
     d.style.setProperty('--dx',(Math.random()*120-60)+'px'); d.style.setProperty('--r',(Math.random()*540-270)+'deg'); document.body.appendChild(d); } }
 
