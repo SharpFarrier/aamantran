@@ -410,7 +410,7 @@ document.getElementById('page').innerHTML=`
     <div class="ev rv">
       <div style="position:relative"><div class="ev-ic">${ic(v.icon)}</div><div class="ev-rail"></div></div>
       <div>
-        <div class="frame paint">${v.img?`<img src="${IMG}${e(v.img)}.webp" width="960" height="570" alt="${e(v.name)}" loading="lazy" decoding="async">`:scene(v.scene,++uid)}</div>
+        <div class="frame paint">${v.img?`<img src="${IMG}${e(v.img)}.webp" width="960" height="720" alt="${e(v.name)}" loading="lazy" decoding="async">`:scene(v.scene,++uid)}</div>
         <div class="ev-w">${e(v.when)}</div>
         <div class="ev-n">${e(v.name)}</div>
         <div class="ev-p">${e(v.where)}</div>
@@ -423,7 +423,7 @@ document.getElementById('page').innerHTML=`
 <section aria-label="Venue">
   <div class="cap rv">The venues</div>
   <h2 class="script rv d1" style="font-size:2.4rem;margin:0 0 10px">Where we'll celebrate</h2>
-  <div class="frame paint rv d2" style="width:100%"><img src="${IMG}venue.webp" width="960" height="570" alt="Palace courtyard with a fountain" loading="lazy" decoding="async"></div>
+  <div class="frame paint rv d2" style="width:100%"><img src="${IMG}venue.webp" width="960" height="720" alt="Courtyard with a lit tree and fountain" loading="lazy" decoding="async"></div>
   ${(C.venues||[V]).map(x=>`<div class="card rv" style="margin-top:6px">
     ${x.day?`<div class="cap" style="font-size:.58rem">${e(x.day)}</div>`:''}
     <div style="font-family:var(--f-serif);font-weight:500;color:var(--plum);font-size:1.7rem;margin:4px 0 2px">${e(x.name)}</div>
