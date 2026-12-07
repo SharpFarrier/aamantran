@@ -197,7 +197,7 @@ input::placeholder{color:#b59aa4}
     "functions": ["Haldi & Mehendi", "Cocktail", "Saath Soan", "Baraat", "Reception", "Pheras"],
     "maxGuests": 10,
     "whatsapp": "",
-    "sheetEndpoint": ""
+    "sheetEndpoint": "https://script.google.com/macros/s/AKfycbxhGoB_WeTc7Kc8VY93veglilTRhn4MQbjWVM18rUyzN5aUEjfAh7V9Z55ti4YWk0zE/exec"
   },
   "closing": { "line": "With love and gratitude,", "families": "The Raheja & Tikyani families" },
   "contacts": []
@@ -566,8 +566,8 @@ document.querySelectorAll('.send').forEach(b=>b.addEventListener('click',()=>{
   const fns=[...document.querySelectorAll('#fns .chip')].filter(x=>x.getAttribute('aria-pressed')==='true').map(x=>x.textContent);
   const wish=(yes?$('wish').value:$('wish2').value).trim();
   const data={name,attending:yes,guests:yes?guests:0,functions:yes?fns:[],note:wish,at:new Date().toISOString(),couple:pair};
+  if(C.rsvp.sheetEndpoint){ try{ fetch(C.rsvp.sheetEndpoint,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)}); }catch(_){} }
   if(!C.sample){
-    if(C.rsvp.sheetEndpoint){ try{ fetch(C.rsvp.sheetEndpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(data)}); }catch(_){} }
     if(C.rsvp.whatsapp){ const msg='RSVP for '+pair+'\nName: '+name+'\n'+(yes?'Attending with '+guests+(guests>1?' guests':' guest')+(fns.length?'\nFunctions: '+fns.join(', '):''):'Unable to attend')+(wish?'\nNote: '+wish:'');
       window.open('https://wa.me/'+C.rsvp.whatsapp.replace(/\D/g,'')+'?text='+encodeURIComponent(msg),'_blank'); }
   }
