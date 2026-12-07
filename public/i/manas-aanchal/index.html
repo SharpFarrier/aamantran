@@ -405,7 +405,6 @@ document.getElementById('page').innerHTML=`
         <div class="ev-n">${e(v.name)}</div>
         <div class="ev-p">${e(v.where)}</div>
         ${v.dress?`<div class="ev-dc"><i style="background:${e(v.dot)}"></i>${e(v.dress)}</div><br>`:'<div style="height:10px"></div>'}
-        <a class="link" href="${e('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v.where+(W.city?', '+W.city:'')))}" target="_blank" rel="noopener noreferrer">Get directions →</a>
       </div>
     </div>`).join('')}
   </div>
