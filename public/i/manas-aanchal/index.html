@@ -168,6 +168,8 @@ input::placeholder{color:#b59aa4}
 .wa{display:inline-block;width:16px;height:16px}
 
 .foot{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(122,85,98,.7);padding:26px 0 34px;text-align:center;position:relative;z-index:1}
+.foot .by{color:inherit;text-decoration:none;display:inline-block;padding:6px 10px}
+.foot .by .site{display:block;margin-top:6px;font:500 1rem var(--f-serif);letter-spacing:.12em;text-transform:none;color:var(--plum)}
 .badge{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:50%;transform:translateX(-50%);z-index:15;font-size:.52rem;letter-spacing:.28em;color:rgba(75,38,51,.55);background:rgba(255,250,249,.55);padding:4px 10px;border-radius:999px;white-space:nowrap;pointer-events:none}
 .petal{position:fixed;top:-30px;z-index:12;width:18px;height:18px;pointer-events:none;opacity:0;animation:fall linear infinite}
 .petal img{width:100%;height:100%;object-fit:contain}
@@ -508,7 +510,7 @@ document.getElementById('page').innerHTML=`
   <div class="serif it rv d2">${e(C.closing.line)}<br><span style="color:var(--ink);font-style:normal">${e(C.closing.families)}</span></div>
   ${C.contacts&&C.contacts.length?`<div class="rv d3" style="margin-top:14px"><div class="cap" style="font-size:.56rem;margin-bottom:8px">For any questions</div>${C.contacts.map(c=>`<div class="serif" style="font-size:1rem">${e(c.name)}, ${e(c.role)} · <span style="user-select:all;-webkit-user-select:all">${e(c.phone)}</span></div>`).join('')}</div>`:''}
 </section>
-<div class="foot">Made with love by Aamantran</div>`;
+<div class="foot"><a class="by" href="https://amntrn.in" target="_blank" rel="noopener">Invitation by <span class="site">amntrn.in</span></a></div>`;
 document.getElementById('envNames').innerHTML=pair;
 document.getElementById('letterNames').innerHTML=pair;
 const badge=document.getElementById('badge'); if(C.sample) badge.textContent=C.badge; else badge.remove();
